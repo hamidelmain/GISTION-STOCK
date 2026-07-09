@@ -1,89 +1,734 @@
 <!DOCTYPE html>
-<html>
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Welcome to Firebase Hosting</title>
-
-    <!-- update the version number as needed -->
-    <script defer src="/__/firebase/12.15.0/firebase-app-compat.js"></script>
-    <!-- include only the Firebase features as you need -->
-    <script defer src="/__/firebase/12.15.0/firebase-auth-compat.js"></script>
-    <script defer src="/__/firebase/12.15.0/firebase-database-compat.js"></script>
-    <script defer src="/__/firebase/12.15.0/firebase-firestore-compat.js"></script>
-    <script defer src="/__/firebase/12.15.0/firebase-functions-compat.js"></script>
-    <script defer src="/__/firebase/12.15.0/firebase-messaging-compat.js"></script>
-    <script defer src="/__/firebase/12.15.0/firebase-storage-compat.js"></script>
-    <script defer src="/__/firebase/12.15.0/firebase-analytics-compat.js"></script>
-    <script defer src="/__/firebase/12.15.0/firebase-remote-config-compat.js"></script>
-    <script defer src="/__/firebase/12.15.0/firebase-performance-compat.js"></script>
-    <!-- 
-      initialize the SDK after all desired features are loaded, set useEmulator to false
-      to avoid connecting the SDK to running emulators.
-    -->
-    <script defer src="/__/firebase/init.js?useEmulator=true"></script>
-
-    <style media="screen">
-      body { background: #ECEFF1; color: rgba(0,0,0,0.87); font-family: Roboto, Helvetica, Arial, sans-serif; margin: 0; padding: 0; }
-      #message { background: white; max-width: 360px; margin: 100px auto 16px; padding: 32px 24px; border-radius: 3px; }
-      #message h2 { color: #ffa100; font-weight: bold; font-size: 16px; margin: 0 0 8px; }
-      #message h1 { font-size: 22px; font-weight: 300; color: rgba(0,0,0,0.6); margin: 0 0 16px;}
-      #message p { line-height: 140%; margin: 16px 0 24px; font-size: 14px; }
-      #message a { display: block; text-align: center; background: #039be5; text-transform: uppercase; text-decoration: none; color: white; padding: 16px; border-radius: 4px; }
-      #message, #message a { box-shadow: 0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24); }
-      #load { color: rgba(0,0,0,0.4); text-align: center; font-size: 13px; }
-      @media (max-width: 600px) {
-        body, #message { margin-top: 0; background: white; box-shadow: none; }
-        body { border-top: 16px solid #ffa100; }
-      }
-    </style>
-  </head>
-  <body>
-    <div id="message">
-      <h2>Welcome</h2>
-      <h1>Firebase Hosting Setup Complete</h1>
-      <p>You're seeing this because you've successfully setup Firebase Hosting. Now it's time to go build something extraordinary!</p>
-      <a target="_blank" href="https://firebase.google.com/docs/hosting/">Open Hosting Documentation</a>
-    </div>
-    <p id="load">Firebase SDK Loading&hellip;</p>
-
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Main Digital Web</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
     <script>
-      document.addEventListener('DOMContentLoaded', function() {
-        const loadEl = document.querySelector('#load');
-        // // 🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥
-        // // The Firebase SDK is initialized and available here!
-        //
-        // firebase.auth().onAuthStateChanged(user => { });
-        // firebase.database().ref('/path/to/ref').on('value', snapshot => { });
-        // firebase.firestore().doc('/foo/bar').get().then(() => { });
-        // firebase.functions().httpsCallable('yourFunction')().then(() => { });
-        // firebase.messaging().requestPermission().then(() => { });
-        // firebase.storage().ref('/path/to/ref').getDownloadURL().then(() => { });
-        // firebase.analytics(); // call to activate
-        // firebase.analytics().logEvent('tutorial_completed');
-        // firebase.performance(); // call to activate
-        //
-        // // 🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥
-
-        try {
-          let app = firebase.app();
-          let features = [
-            'auth', 
-            'database', 
-            'firestore',
-            'functions',
-            'messaging', 
-            'storage', 
-            'analytics', 
-            'remoteConfig',
-            'performance',
-          ].filter(feature => typeof app[feature] === 'function');
-          loadEl.textContent = `Firebase SDK loaded with ${features.join(', ')}`;
-        } catch (e) {
-          console.error(e);
-          loadEl.textContent = 'Error loading the Firebase SDK, check the console.';
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: { primary: '#3b82f6', secondary: '#10b981', dark: '#111827', darkCard: '#1f2937' },
+                    fontFamily: { sans: ['Tajawal', 'sans-serif'] }
+                }
+            }
         }
-      });
     </script>
-  </body>
+
+    <!-- FontAwesome & Google Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        body { font-family: 'Tajawal', sans-serif; }
+        .fade-in { animation: fadeIn 0.3s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        /* Toast Animations */
+        .toast-enter { animation: slideInRight 0.4s forwards; }
+        .toast-exit { animation: fadeOut 0.4s forwards; }
+        @keyframes slideInRight { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+        @keyframes fadeOut { from { opacity: 1; } to { opacity: 0; } }
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        .dark ::-webkit-scrollbar-thumb { background: #475569; }
+    </style>
+</head>
+<body class="bg-gray-50 dark:bg-dark text-gray-800 dark:text-gray-200 min-h-screen flex flex-col transition-colors duration-300">
+
+    <!-- شريط التنقل (نظيف للزوار، يظهر أدوات الإدارة للمدير فقط) -->
+    <nav class="bg-white dark:bg-darkCard shadow-sm sticky top-0 z-40 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- الشعار -->
+                <div class="flex-shrink-0 flex items-center cursor-pointer" onclick="app.navigate('home')">
+                    <i class="fa-solid fa-layer-group text-primary text-2xl ml-2"></i>
+                    <span class="font-bold text-xl tracking-tight hidden sm:block">Main Digital Web</span>
+                </div>
+                
+                <!-- أدوات التنقل -->
+                <div class="flex items-center gap-3">
+                    <!-- تظهر هذه الأزرار للمسؤول فقط -->
+                    <button id="btn-dashboard" onclick="app.navigate('dashboard')" class="hidden px-4 py-2 text-sm font-medium text-white bg-primary rounded-lg hover:bg-blue-600 transition">
+                        <i class="fa-solid fa-chart-line ml-1"></i> لوحة التحكم
+                    </button>
+                    <button id="btn-logout" onclick="app.logout()" class="hidden px-4 py-2 text-sm font-medium text-red-600 bg-red-50 dark:bg-red-900/30 hover:bg-red-100 dark:hover:bg-red-900/50 rounded-lg transition">
+                        <i class="fa-solid fa-sign-out-alt ml-1"></i> خروج
+                    </button>
+
+                    <!-- زر الوضع الليلي (متاح للجميع) -->
+                    <button id="theme-toggle" class="p-2 rounded-lg bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors focus:outline-none">
+                        <i id="theme-icon" class="fa-solid fa-moon text-gray-600 dark:text-gray-300"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- حاوية الإشعارات Toast -->
+    <div id="toast-container" class="fixed top-20 right-4 z-50 flex flex-col gap-2"></div>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="flex-grow flex flex-col relative">
+        
+        <!-- ================= [1] الصفحة الرئيسية (للجميع) ================= -->
+        <section id="view-home" class="view-section flex-grow flex flex-col fade-in overflow-y-auto">
+            
+            <!-- قسم الترحيب -->
+            <div class="w-full bg-gradient-to-br from-blue-50 via-white to-gray-50 dark:from-gray-900 dark:via-darkCard dark:to-dark py-20 px-4 sm:px-6 text-center border-b border-gray-100 dark:border-gray-800">
+                <div class="max-w-4xl mx-auto mt-4">
+                    <span class="inline-block py-1 px-3 rounded-full bg-blue-100 dark:bg-gray-800 text-primary dark:text-blue-400 text-sm font-semibold mb-6">
+                        الإبداع والاحترافية
+                    </span>
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-gray-900 dark:text-white mb-6 leading-tight">
+                        ✨ لأن كل علامة تجارية تستحق <br class="hidden md:block">
+                        <span class="text-transparent bg-clip-text bg-gradient-to-l from-primary to-secondary">هوية تليق بها</span>
+                    </h1>
+                    <p class="text-lg md:text-xl text-gray-600 dark:text-gray-400 mb-10 max-w-2xl mx-auto leading-relaxed">
+                        أحوّل أفكارك إلى تصاميم احترافية تعكس هوية مشروعك وتمنحه حضورًا مميزًا في السوق الرقمي.
+                    </p>
+                    
+                    <div class="flex justify-center items-center gap-4 mb-8">
+                        <a href="https://wa.me/212600000000" target="_blank" class="w-full sm:w-auto inline-flex justify-center items-center gap-2 px-8 py-3.5 bg-[#25D366] text-white font-bold rounded-full shadow-lg shadow-green-500/30 hover:bg-[#20bd5a] hover:-translate-y-1 transition-all">
+                            <i class="fa-brands fa-whatsapp text-xl"></i> تواصل معي عبر الواتساب
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- قسم الخدمات -->
+            <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 py-16">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold text-gray-800 dark:text-white mb-4">أقدّم خدمات احترافية في</h2>
+                    <div class="w-24 h-1 bg-primary mx-auto rounded-full"></div>
+                </div>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-white dark:bg-darkCard p-8 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 text-center hover:shadow-xl hover:-translate-y-2 transition-all duration-300 group">
+                        <div class="w-20 h-20 bg-blue-50 dark:bg-gray-800 rounded-2xl flex items-center justify-center mx-auto mb-6 text-4xl group-hover:scale-110 transition-transform">🎨</div>
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-3">تصميم الشعارات</h3>
+                        <p class="text-sm text-gray-500 dark:text-gray-400">تصميم (Logo) فريد ومبتكر يعبر عن جوهر علامتك التجارية ورؤيتها.</p>
+                    </div>
+                    <div class="bg-white dark:bg-darkCard p-8 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 text-center hover:shadow-xl hover:-translate-y-2 transition-all duration-300 group">
+                        <div class="w-20 h-20 bg-purple-50 dark:bg-gray-800 rounded-2xl flex items-center justify-center mx-auto mb-6 text-4xl group-hover:scale-110 transition-transform">🖌️</div>
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-3">الهوية البصرية</h3>
+                        <p class="text-sm text-gray-500 dark:text-gray-400">بناء هوية بصرية متكاملة (ألوان، خطوط، قوالب) تضمن تناسق ظهورك.</p>
+                    </div>
+                    <div class="bg-white dark:bg-darkCard p-8 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 text-center hover:shadow-xl hover:-translate-y-2 transition-all duration-300 group">
+                        <div class="w-20 h-20 bg-pink-50 dark:bg-gray-800 rounded-2xl flex items-center justify-center mx-auto mb-6 text-4xl group-hover:scale-110 transition-transform">📱</div>
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-3">منشورات السوشيال</h3>
+                        <p class="text-sm text-gray-500 dark:text-gray-400">تصميم منشورات إبداعية وجذابة لمنصات التواصل الاجتماعي تزيد من تفاعل جمهورك.</p>
+                    </div>
+                    <div class="bg-white dark:bg-darkCard p-8 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 text-center hover:shadow-xl hover:-translate-y-2 transition-all duration-300 group">
+                        <div class="w-20 h-20 bg-secondary/10 dark:bg-gray-800 rounded-2xl flex items-center justify-center mx-auto mb-6 text-4xl group-hover:scale-110 transition-transform">💻</div>
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-3">المشاريع الرقمية</h3>
+                        <p class="text-sm text-gray-500 dark:text-gray-400">تصميم وتطوير واجهات المستخدم (UI/UX) للمواقع والتطبيقات بأحدث التقنيات.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- قسم معرض الأعمال -->
+            <div id="portfolio-section" class="w-full bg-white dark:bg-darkCard py-16 border-t border-gray-100 dark:border-gray-800">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6">
+                    <div class="text-center mb-12">
+                        <span class="inline-block py-1 px-3 rounded-full bg-blue-100 dark:bg-gray-800 text-primary dark:text-blue-400 text-sm font-semibold mb-3">
+                            معرض الأعمال
+                        </span>
+                        <h2 class="text-3xl md:text-4xl font-bold text-gray-800 dark:text-white mb-4">أحدث تصميماتي وتطبيقاتي</h2>
+                        <div class="w-24 h-1 bg-primary mx-auto rounded-full"></div>
+                    </div>
+                    
+                    <div id="public-portfolio-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <div class="col-span-full text-center text-gray-500 py-10">
+                            <i class="fa-solid fa-spinner fa-spin text-4xl mb-3"></i><br>جاري تحميل الأعمال...
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- تذييل الصفحة - زر الدخول السري هنا -->
+            <footer class="mt-auto w-full py-8 border-t border-gray-200 dark:border-gray-800 bg-white dark:bg-darkCard">
+                <div class="text-center text-gray-600 dark:text-gray-400 font-medium">
+                    تطوير وإبداع: 
+                    <!-- بالنقر المزدوج على الاسم، تفتح واجهة تسجيل الدخول -->
+                    <span class="text-primary font-bold text-lg cursor-pointer select-none" ondblclick="app.openAuth()">عبد الحميد المين</span>
+                </div>
+            </footer>
+
+        </section>
+
+        <!-- ================= [2] صفحة المصادقة وتسجيل الدخول ================= -->
+        <section id="view-auth" class="view-section hidden flex-grow flex justify-center items-center p-6 fade-in bg-gray-50 dark:bg-dark">
+            <div class="bg-white dark:bg-darkCard p-8 rounded-2xl shadow-xl max-w-md w-full border border-gray-100 dark:border-gray-800 relative">
+                <!-- زر إغلاق والعودة للرئيسية -->
+                <button onclick="app.navigate('home')" class="absolute top-4 left-4 text-gray-400 hover:text-gray-700 dark:hover:text-white transition">
+                    <i class="fa-solid fa-times text-xl"></i>
+                </button>
+
+                <div class="text-center mb-8">
+                    <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-2" id="auth-title">تسجيل الدخول</h2>
+                    <p class="text-gray-500 dark:text-gray-400 text-sm" id="auth-subtitle">يرجى إدخال بياناتك للوصول للوحة التحكم.</p>
+                </div>
+                
+                <form id="auth-form" onsubmit="app.handleAuth(event)" class="space-y-5">
+                    <!-- حقل الاسم (يظهر فقط في حالة إنشاء حساب جديد) -->
+                    <div id="auth-name-group" class="hidden">
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">الاسم الكامل</label>
+                        <input type="text" id="auth-name" class="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary outline-none transition">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">البريد الإلكتروني</label>
+                        <input type="email" id="auth-email" required class="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary outline-none transition" dir="ltr">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">كلمة المرور</label>
+                        <input type="password" id="auth-pass" required minlength="6" class="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary outline-none transition" dir="ltr">
+                    </div>
+                    
+                    <button type="submit" id="btn-auth-submit" class="w-full py-3 bg-primary text-white font-bold rounded-lg hover:bg-blue-600 transition shadow-lg shadow-blue-500/30">
+                        دخول <i class="fa-solid fa-arrow-left-long ml-2"></i>
+                    </button>
+                    
+                    <div class="text-center mt-4 border-t border-gray-100 dark:border-gray-700 pt-4">
+                        <button type="button" onclick="app.toggleAuthMode()" id="btn-auth-toggle" class="text-sm text-primary hover:underline font-medium">
+                            ليس لديك حساب؟ إنشاء حساب جديد
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- ================= [3] لوحة التحكم (Dashboard) ================= -->
+        <section id="view-dashboard" class="view-section hidden flex-grow bg-gray-100 dark:bg-gray-900 fade-in">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col md:flex-row gap-6">
+                
+                <!-- القائمة الجانبية -->
+                <aside class="w-full md:w-64 shrink-0 bg-white dark:bg-darkCard rounded-2xl shadow-sm p-4 border border-gray-200 dark:border-gray-800 h-fit">
+                    <div class="text-center pb-4 border-b border-gray-100 dark:border-gray-700 mb-4">
+                        <div class="w-16 h-16 bg-blue-100 dark:bg-gray-700 rounded-full flex items-center justify-center mx-auto mb-2 text-primary text-2xl font-bold" id="dash-avatar">M</div>
+                        <h3 class="font-bold text-gray-900 dark:text-white" id="dash-name">المستخدم</h3>
+                        <p class="text-xs text-gray-500 dark:text-gray-400" id="dash-role-text">الصلاحية</p>
+                    </div>
+                    <ul class="space-y-2">
+                        <li>
+                            <button onclick="app.switchDashTab('items')" id="tab-items" class="dash-tab w-full flex items-center gap-3 px-4 py-2 rounded-lg bg-blue-50 text-primary dark:bg-gray-800 dark:text-blue-400 transition font-medium">
+                                <i class="fa-solid fa-boxes-stacked w-5"></i> إدارة المحتوى
+                            </button>
+                        </li>
+                    </ul>
+                </aside>
+
+                <!-- منطقة العرض الرئيسية -->
+                <div class="flex-grow bg-white dark:bg-darkCard rounded-2xl shadow-sm p-6 border border-gray-200 dark:border-gray-800 min-h-[500px]">
+                    <div id="panel-items" class="dash-panel fade-in">
+                        <div class="flex flex-col sm:flex-row justify-between items-center gap-4 mb-6">
+                            <h2 class="text-2xl font-bold text-gray-800 dark:text-white"><i class="fa-solid fa-database text-primary ml-2"></i> إدارة الأعمال</h2>
+                            <button onclick="app.openItemModal()" class="px-4 py-2 bg-secondary text-white rounded-lg hover:bg-green-600 transition shadow-md">
+                                <i class="fa-solid fa-plus ml-1"></i> إضافة مشروع جديد
+                            </button>
+                        </div>
+                        
+                        <div class="flex flex-col sm:flex-row gap-3 mb-6 bg-gray-50 dark:bg-gray-800 p-3 rounded-xl border border-gray-200 dark:border-gray-700">
+                            <div class="relative flex-grow">
+                                <i class="fa-solid fa-search absolute right-3 top-3 text-gray-400"></i>
+                                <input type="text" id="search-input" oninput="app.renderItems()" placeholder="بحث في العنوان أو الوصف..." class="w-full pr-10 pl-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary outline-none transition">
+                            </div>
+                        </div>
+
+                        <div id="items-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                            <!-- بيانات لوحة التحكم -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ================= نافذة إضافة/تعديل عنصر (Modal) ================= -->
+    <div id="item-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 transition-opacity">
+        <div class="bg-white dark:bg-darkCard p-6 rounded-2xl shadow-2xl w-full max-w-lg transform scale-95 transition-transform" id="item-modal-content">
+            <div class="flex justify-between items-center mb-5 border-b border-gray-100 dark:border-gray-700 pb-3">
+                <h3 class="text-xl font-bold text-gray-900 dark:text-white" id="modal-title">إضافة عنصر جديد</h3>
+                <button onclick="app.closeItemModal()" class="text-gray-400 hover:text-red-500 transition"><i class="fa-solid fa-times text-xl"></i></button>
+            </div>
+            <form id="item-form" onsubmit="app.saveItem(event)" class="space-y-4">
+                <input type="hidden" id="item-id">
+                <div>
+                    <label class="block text-sm font-medium mb-1">عنوان المشروع</label>
+                    <input type="text" id="item-title" required class="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-white outline-none focus:border-primary">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium mb-1">وصف المشروع</label>
+                    <textarea id="item-desc" required rows="3" class="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-white outline-none focus:border-primary"></textarea>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium mb-1">صورة المشروع (سيتم ضغطها)</label>
+                    <input type="file" id="item-image" accept="image/*" class="w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 dark:file:bg-gray-700 dark:file:text-blue-400">
+                    <img id="image-preview" class="hidden mt-2 rounded-lg h-32 object-cover border border-gray-200 dark:border-gray-600">
+                    <input type="hidden" id="item-image-base64">
+                </div>
+                <div class="pt-2">
+                    <button type="submit" id="btn-save-item" class="w-full py-2.5 bg-primary text-white font-bold rounded-lg hover:bg-blue-600 transition flex justify-center items-center gap-2">
+                        <i class="fa-solid fa-cloud-arrow-up"></i> حفظ ونشر
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Firebase SDKs -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, onAuthStateChanged, signInAnonymously, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, doc, setDoc, getDoc, onSnapshot, addDoc, deleteDoc, updateDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const firebaseConfig = {
+  apiKey: "AIzaSyAusJ_EHAsmKoNMJD55jm7EiJ1Q89lmk50",
+  authDomain: "gistion-stock.firebaseapp.com",
+  projectId: "gistion-stock",
+  storageBucket: "gistion-stock.firebasestorage.app",
+  messagingSenderId: "797774852688",
+  appId: "1:797774852688:web:e1cff3757455a6448cd755",
+  measurementId: "G-M7L6MJZMJJ"
+};
+        
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'main-digital-app';
+        const firebaseApp = initializeApp(firebaseConfig);
+        const auth = getAuth(firebaseApp);
+        const db = getFirestore(firebaseApp);
+
+        window.app = {
+            currentUser: null,
+            userProfile: null,
+            items: [],
+            unsubs: [],
+
+            // التوجيه
+            navigate: function(viewId) {
+                document.querySelectorAll('.view-section').forEach(el => el.classList.add('hidden'));
+                document.getElementById(`view-${viewId}`).classList.remove('hidden');
+                window.scrollTo(0, 0);
+            },
+
+            // الإشعارات
+            showToast: function(message, type = 'success') {
+                const container = document.getElementById('toast-container');
+                const toast = document.createElement('div');
+                const colors = type === 'success' ? 'bg-secondary' : type === 'error' ? 'bg-red-500' : 'bg-primary';
+                const icon = type === 'success' ? 'fa-check-circle' : type === 'error' ? 'fa-circle-xmark' : 'fa-info-circle';
+                
+                toast.className = `${colors} text-white px-4 py-3 rounded-lg shadow-lg flex items-center gap-3 toast-enter max-w-sm w-full`;
+                toast.innerHTML = `<i class="fa-solid ${icon} text-lg"></i><span class="font-medium text-sm">${message}</span>`;
+                
+                container.appendChild(toast);
+                setTimeout(() => {
+                    toast.classList.replace('toast-enter', 'toast-exit');
+                    setTimeout(() => toast.remove(), 400);
+                }, 4000); // زيادة مدة عرض الخطأ ليقرأه المستخدم
+            },
+
+            // ضغط الصور
+            processImage: function(file) {
+                return new Promise((resolve) => {
+                    if (!file) return resolve(null);
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        const img = new Image();
+                        img.onload = () => {
+                            const canvas = document.createElement('canvas');
+                            const MAX_WIDTH = 600; 
+                            const scale = img.width > MAX_WIDTH ? MAX_WIDTH / img.width : 1;
+                            canvas.width = img.width * scale;
+                            canvas.height = img.height * scale;
+                            const ctx = canvas.getContext('2d');
+                            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                            resolve(canvas.toDataURL('image/jpeg', 0.6));
+                        };
+                        img.src = e.target.result;
+                    };
+                    reader.readAsDataURL(file);
+                });
+            },
+
+            // إدارة النوافذ والتبويبات
+            switchDashTab: function(tab) {
+                document.querySelectorAll('.dash-panel').forEach(el => el.classList.add('hidden'));
+                document.getElementById(`panel-${tab}`).classList.remove('hidden');
+            },
+
+            // فتح واجهة المصادقة السري
+            openAuth: function() {
+                // إذا كان مسجلاً الدخول بالفعل، يذهب للوحة، وإلا للمصادقة
+                if (this.currentUser && !this.currentUser.isAnonymous) {
+                    this.navigate('dashboard');
+                } else {
+                    this.navigate('auth');
+                }
+            },
+
+            // تبديل بين وضع (دخول / تسجيل)
+            toggleAuthMode: function() {
+                const nameGroup = document.getElementById('auth-name-group');
+                const title = document.getElementById('auth-title');
+                const subtitle = document.getElementById('auth-subtitle');
+                const btnSubmit = document.getElementById('btn-auth-submit');
+                const btnToggle = document.getElementById('btn-auth-toggle');
+                
+                if (nameGroup.classList.contains('hidden')) {
+                    // تحويل إلى إنشاء حساب
+                    nameGroup.classList.remove('hidden');
+                    title.innerText = 'إنشاء حساب جديد';
+                    subtitle.innerText = 'أدخل بياناتك لإنشاء حساب المدير';
+                    btnSubmit.innerHTML = 'إنشاء حساب <i class="fa-solid fa-user-plus ml-2"></i>';
+                    btnToggle.innerText = 'لديك حساب بالفعل؟ تسجيل الدخول';
+                } else {
+                    // تحويل إلى تسجيل دخول
+                    nameGroup.classList.add('hidden');
+                    title.innerText = 'تسجيل الدخول';
+                    subtitle.innerText = 'يرجى إدخال بياناتك للوصول للوحة التحكم.';
+                    btnSubmit.innerHTML = 'دخول <i class="fa-solid fa-arrow-left-long ml-2"></i>';
+                    btnToggle.innerText = 'ليس لديك حساب؟ إنشاء حساب جديد';
+                }
+            },
+
+            // معالجة تسجيل الدخول أو إنشاء الحساب مع نظام أخطاء ذكي
+            handleAuth: async function(e) {
+                e.preventDefault();
+                const isLogin = document.getElementById('auth-name-group').classList.contains('hidden');
+                const email = document.getElementById('auth-email').value;
+                const pass = document.getElementById('auth-pass').value;
+                const name = document.getElementById('auth-name').value;
+                const btn = document.getElementById('btn-auth-submit');
+
+                btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> جاري المعالجة...';
+                btn.disabled = true;
+
+                try {
+                    if (isLogin) {
+                        await signInWithEmailAndPassword(auth, email, pass);
+                        app.showToast('تم تسجيل الدخول بنجاح!');
+                    } else {
+                        // إنشاء حساب جديد
+                        const userCred = await createUserWithEmailAndPassword(auth, email, pass);
+                        
+                        // حفظ بيانات المستخدم في قاعدة البيانات كـ Admin
+                        await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'users', userCred.user.uid), {
+                            name: name || 'المدير',
+                            role: 'admin',
+                            createdAt: Date.now()
+                        });
+                        app.showToast('تم إنشاء الحساب بنجاح!');
+                    }
+                    document.getElementById('auth-form').reset();
+                    // onAuthStateChanged سيقوم بالتوجيه للوحة
+                } catch (error) {
+                    console.error("Firebase Auth Error:", error);
+                    
+                    // تحليل الخطأ وعرض رسالة واضحة للمستخدم
+                    let errorMsg = 'حدث خطأ غير معروف في المصادقة.';
+                    
+                    if (error.code === 'auth/email-already-in-use') {
+                        errorMsg = 'البريد الإلكتروني مسجل مسبقاً! يرجى تسجيل الدخول.';
+                    } else if (error.code === 'auth/weak-password') {
+                        errorMsg = 'كلمة المرور ضعيفة جداً. يجب أن تكون 6 أحرف على الأقل.';
+                    } else if (error.code === 'auth/user-not-found' || error.code === 'auth/wrong-password' || error.code === 'auth/invalid-credential') {
+                        errorMsg = 'البريد الإلكتروني أو كلمة المرور غير صحيحة.';
+                    } else if (error.code === 'auth/operation-not-allowed') {
+                        errorMsg = 'عذراً! ميزة (البريد الإلكتروني/كلمة المرور) غير مفعلة في مشروع Firebase الخاص بك. يرجى تفعيلها من إعدادات Authentication.';
+                    } else if (error.code === 'auth/invalid-email') {
+                        errorMsg = 'صيغة البريد الإلكتروني غير صحيحة.';
+                    }
+
+                    app.showToast(errorMsg, 'error');
+                    
+                    // إعادة الزر لحالته
+                    btn.innerHTML = isLogin ? 'دخول <i class="fa-solid fa-arrow-left-long ml-2"></i>' : 'إنشاء حساب <i class="fa-solid fa-user-plus ml-2"></i>';
+                    btn.disabled = false;
+                }
+            },
+
+            // تسجيل الخروج والعودة كزائر مجهول
+            logout: async function() {
+                try {
+                    await signOut(auth);
+                    app.showToast('تم تسجيل الخروج. أنت تتصفح الآن كزائر.');
+                    app.navigate('home');
+                    await signInAnonymously(auth); // العودة لوضع الزائر لرؤية المشاريع
+                } catch(e) {
+                    console.error("Logout Error:", e);
+                }
+            },
+
+            // التعامل مع نافذة الإضافة
+            openItemModal: function(id = null) {
+                document.getElementById('item-form').reset();
+                document.getElementById('image-preview').classList.add('hidden');
+                document.getElementById('item-image-base64').value = '';
+                document.getElementById('item-id').value = '';
+                document.getElementById('modal-title').innerText = 'إضافة مشروع جديد';
+
+                if (id) {
+                    const item = this.items.find(i => i.id === id);
+                    if (item) {
+                        document.getElementById('item-id').value = item.id;
+                        document.getElementById('item-title').value = item.title;
+                        document.getElementById('item-desc').value = item.desc;
+                        document.getElementById('modal-title').innerText = 'تعديل المشروع';
+                        if (item.image) {
+                            document.getElementById('image-preview').src = item.image;
+                            document.getElementById('image-preview').classList.remove('hidden');
+                            document.getElementById('item-image-base64').value = item.image;
+                        }
+                    }
+                }
+                
+                const modal = document.getElementById('item-modal');
+                const content = document.getElementById('item-modal-content');
+                modal.classList.remove('hidden');
+                setTimeout(() => content.classList.replace('scale-95', 'scale-100'), 10);
+            },
+            closeItemModal: function() {
+                const modal = document.getElementById('item-modal');
+                const content = document.getElementById('item-modal-content');
+                content.classList.replace('scale-100', 'scale-95');
+                setTimeout(() => modal.classList.add('hidden'), 200);
+            },
+
+            // عرض العناصر للزوار (الصفحة الرئيسية)
+            renderPublicPortfolio: function() {
+                const grid = document.getElementById('public-portfolio-grid');
+                if (!grid) return;
+                grid.innerHTML = '';
+                
+                let sortedItems = [...this.items].sort((a, b) => b.createdAt - a.createdAt);
+
+                if (sortedItems.length === 0) {
+                    grid.innerHTML = `<div class="col-span-full text-center text-gray-500 py-10"><i class="fa-solid fa-folder-open text-4xl mb-3 opacity-50"></i><br>لم يتم إضافة أعمال بعد.</div>`;
+                    return;
+                }
+
+                sortedItems.forEach(item => {
+                    const card = document.createElement('div');
+                    card.className = "bg-white dark:bg-gray-800 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 dark:border-gray-700 overflow-hidden flex flex-col group fade-in";
+
+                    const imgHtml = item.image 
+                        ? `<img src="${item.image}" class="w-full h-56 object-cover border-b border-gray-100 dark:border-gray-700 group-hover:scale-105 transition-transform duration-500">` 
+                        : `<div class="w-full h-56 bg-gray-100 dark:bg-gray-700 flex items-center justify-center text-gray-400"><i class="fa-regular fa-image text-5xl"></i></div>`;
+
+                    // رسالة واتساب مجهزة تحمل اسم المشروع
+                    const whatsappMsg = encodeURIComponent(`مرحباً أستاذ عبد الحميد، أعجبني تصميم "${item.title}" في معرض أعمالك وأرغب في طلب تصميم مشابه.`);
+
+                    card.innerHTML = `
+                        <div class="overflow-hidden relative">
+                            ${imgHtml}
+                        </div>
+                        <div class="p-6 flex-grow flex flex-col bg-white dark:bg-darkCard relative z-10">
+                            <h3 class="font-bold text-xl text-gray-900 dark:text-white mb-2 line-clamp-1">${item.title}</h3>
+                            <p class="text-gray-600 dark:text-gray-400 text-sm flex-grow line-clamp-3 leading-relaxed mb-4">${item.desc}</p>
+                            <a href="https://wa.me/212600000000?text=${whatsappMsg}" target="_blank" class="w-full py-2 bg-gray-100 dark:bg-gray-700 hover:bg-green-500 hover:text-white dark:hover:bg-green-600 text-gray-700 dark:text-gray-200 text-sm font-bold rounded-lg transition-colors flex justify-center items-center gap-2">
+                                <i class="fa-brands fa-whatsapp text-lg"></i> طلب تصميم مشابه
+                            </a>
+                        </div>
+                    `;
+                    grid.appendChild(card);
+                });
+            },
+
+            // عرض العناصر في لوحة التحكم (للمدير)
+            renderItems: function() {
+                const grid = document.getElementById('items-grid');
+                if(!grid) return;
+                grid.innerHTML = '';
+                
+                const query = document.getElementById('search-input').value.toLowerCase();
+                let filtered = this.items.filter(item => item.title.toLowerCase().includes(query) || item.desc.toLowerCase().includes(query));
+                filtered.sort((a, b) => b.createdAt - a.createdAt);
+
+                if (filtered.length === 0) {
+                    grid.innerHTML = `<div class="col-span-full text-center text-gray-500 py-10"><i class="fa-solid fa-folder-open text-4xl mb-3 opacity-50"></i><br>لا توجد بيانات متاحة.</div>`;
+                    return;
+                }
+
+                filtered.forEach(item => {
+                    const card = document.createElement('div');
+                    card.className = "bg-white dark:bg-gray-800 rounded-xl shadow-sm hover:shadow-md transition-shadow border border-gray-100 dark:border-gray-700 overflow-hidden flex flex-col fade-in";
+                    
+                    const imgHtml = item.image 
+                        ? `<img src="${item.image}" class="w-full h-40 object-cover border-b border-gray-100 dark:border-gray-700">` 
+                        : `<div class="w-full h-40 bg-gray-100 dark:bg-gray-700 flex items-center justify-center text-gray-400"><i class="fa-regular fa-image text-4xl"></i></div>`;
+
+                    card.innerHTML = `
+                        ${imgHtml}
+                        <div class="p-4 flex-grow flex flex-col">
+                            <h3 class="font-bold text-lg text-gray-900 dark:text-white mb-1 truncate">${item.title}</h3>
+                            <p class="text-gray-600 dark:text-gray-400 text-sm flex-grow line-clamp-3">${item.desc}</p>
+                            <div class="flex gap-2 mt-4 pt-3 border-t border-gray-100 dark:border-gray-700">
+                                <button onclick="app.openItemModal('${item.id}')" class="flex-1 py-1.5 text-sm bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 rounded transition text-gray-700 dark:text-gray-300"><i class="fa-solid fa-pen"></i> تعديل</button>
+                                <button onclick="app.deleteItem('${item.id}')" class="flex-1 py-1.5 text-sm bg-red-50 dark:bg-red-900/30 text-red-600 hover:bg-red-100 dark:hover:bg-red-900/50 rounded transition"><i class="fa-solid fa-trash"></i> حذف</button>
+                            </div>
+                        </div>
+                    `;
+                    grid.appendChild(card);
+                });
+            },
+
+            // حفظ عنصر في قاعدة البيانات
+            saveItem: async function(e) {
+                e.preventDefault();
+                if (!app.currentUser || app.currentUser.isAnonymous) return; 
+
+                const btn = document.getElementById('btn-save-item');
+                btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> جاري الرفع...';
+                btn.disabled = true;
+
+                try {
+                    const id = document.getElementById('item-id').value;
+                    const title = document.getElementById('item-title').value;
+                    const desc = document.getElementById('item-desc').value;
+                    const fileInput = document.getElementById('item-image').files[0];
+                    let base64Image = document.getElementById('item-image-base64').value;
+
+                    if (fileInput) base64Image = await app.processImage(fileInput); 
+
+                    const data = {
+                        title, desc, image: base64Image,
+                        authorId: app.currentUser.uid,
+                    };
+
+                    const collRef = collection(db, 'artifacts', appId, 'public', 'data', 'items'); 
+
+                    if (id) {
+                        await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'items', id), data);
+                        app.showToast('تم تحديث المشروع!');
+                    } else {
+                        data.createdAt = Date.now();
+                        await addDoc(collRef, data);
+                        app.showToast('تم نشر المشروع بنجاح!');
+                    }
+                    app.closeItemModal();
+                } catch (error) {
+                    app.showToast('خطأ: ' + error.message, 'error');
+                } finally {
+                    btn.innerHTML = '<i class="fa-solid fa-cloud-arrow-up"></i> حفظ ونشر';
+                    btn.disabled = false;
+                }
+            },
+
+            // حذف عنصر
+            deleteItem: async function(id) {
+                if (!app.currentUser || app.currentUser.isAnonymous || !confirm('هل أنت متأكد من حذف هذا المشروع؟')) return;
+                try {
+                    await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'items', id));
+                    app.showToast('تم الحذف بنجاح!');
+                } catch (error) {
+                    app.showToast('خطأ أثناء الحذف.', 'error');
+                }
+            }
+        };
+
+        // معاينة الصورة عند رفعها
+        document.getElementById('item-image').addEventListener('change', async function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const preview = document.getElementById('image-preview');
+                const base64 = await app.processImage(file);
+                preview.src = base64;
+                preview.classList.remove('hidden');
+                document.getElementById('item-image-base64').value = base64;
+            }
+        });
+
+        // جلب البيانات اللحظي
+        async function setupRealtimeListeners() {
+            app.unsubs.forEach(unsub => unsub());
+            app.unsubs = [];
+
+            const itemsQuery = collection(db, 'artifacts', appId, 'public', 'data', 'items');
+            const unsubItems = onSnapshot(itemsQuery, (snapshot) => {
+                app.items = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+                app.renderItems();
+                app.renderPublicPortfolio();
+            }, (error) => console.error("Items listener error:", error));
+            app.unsubs.push(unsubItems);
+        }
+
+        // إعداد البداية (الدخول كزائر مجهول لتصفح الموقع)
+        const initAuth = async () => {
+            try {
+                // محاولة الدخول كمجهول لرؤية البيانات العامة إن لم يكن مسجلا 
+                // onAuthStateChanged سيقوم بالتقاط الحالة
+                if(!auth.currentUser) await signInAnonymously(auth);
+            } catch (error) {
+                console.error("Auth init failed:", error);
+            }
+        };
+
+        // مراقبة حالة المصادقة
+        onAuthStateChanged(auth, async (user) => {
+            if (user) {
+                app.currentUser = user;
+                setupRealtimeListeners();
+                
+                // التحقق إذا كان المستخدم مسجل دخول كـ "أدمن" وليس كزائر (Anonymous)
+                if (!user.isAnonymous) {
+                    const userRef = doc(db, 'artifacts', appId, 'public', 'data', 'users', user.uid);
+                    const docSnap = await getDoc(userRef);
+                    
+                    if (docSnap.exists()) {
+                        app.userProfile = docSnap.data();
+                        document.getElementById('dash-name').textContent = app.userProfile.name;
+                        document.getElementById('dash-avatar').textContent = app.userProfile.name.charAt(0);
+                        
+                        document.getElementById('btn-dashboard').classList.remove('hidden');
+                        document.getElementById('btn-logout').classList.remove('hidden');
+                        
+                        app.navigate('dashboard');
+                    }
+                } else {
+                    // إذا كان زائراً (مجهولاً)
+                    app.userProfile = null;
+                    document.getElementById('btn-dashboard').classList.add('hidden');
+                    document.getElementById('btn-logout').classList.add('hidden');
+                    app.navigate('home');
+                }
+            }
+        });
+
+        initAuth();
+
+        // الوضع الليلي
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const themeIcon = document.getElementById('theme-icon');
+        const htmlElement = document.documentElement;
+
+        function setTheme(isDark) {
+            if (isDark) {
+                htmlElement.classList.add('dark');
+                themeIcon.classList.replace('fa-moon', 'fa-sun');
+                localStorage.theme = 'dark';
+            } else {
+                htmlElement.classList.remove('dark');
+                themeIcon.classList.replace('fa-sun', 'fa-moon');
+                localStorage.theme = 'light';
+            }
+        }
+
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            setTheme(true);
+        }
+
+        themeToggleBtn.addEventListener('click', () => {
+            setTheme(!htmlElement.classList.contains('dark'));
+        });
+
+    </script>
+</body>
 </html>
