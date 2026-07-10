@@ -3,732 +3,1197 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Abdelhamid elmain</title>
+    <title>Abdelhamid elmain | خدمات تصميم احترافية</title>
     
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: { primary: '#3b82f6', secondary: '#10b981', dark: '#111827', darkCard: '#1f2937' },
-                    fontFamily: { sans: ['Tajawal', 'sans-serif'] }
-                }
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        /* المتغيرات الأساسية (CSS Variables) */
+        :root {
+            --dark-bg: #0a0a0a;
+            --light-bg: #1a1a1a;
+            --gold: #d4af37;
+            --gold-hover: #b5952f;
+            --text-main: #ffffff;
+            --text-muted: #a0a0a0;
+            --border-color: #333333;
+            --font-family: 'Cairo', sans-serif;
+            --transition: all 0.3s ease;
+        }
+
+        /* إعادة ضبط الإعدادات الافتراضية */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--dark-bg);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* الحاوية (Container) */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* نصوص متدرجة اللون */
+        .gradient-text {
+            background: linear-gradient(45deg, #f5d061, var(--gold), #aa8624);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* الأزرار */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--gold);
+            color: #000;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.2);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--gold-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+
+        /* شريط التنقل (Navbar) */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(10, 10, 10, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 1000;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            color: var(--gold);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--gold);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .mobile-menu {
+            display: none;
+            background-color: var(--light-bg);
+            border-bottom: 1px solid var(--border-color);
+            padding: 20px;
+            text-align: center;
+        }
+
+        .mobile-menu.active {
+            display: block;
+        }
+
+        .mobile-menu a {
+            display: block;
+            padding: 10px 0;
+            font-weight: 600;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .mobile-menu a:last-child {
+            border-bottom: none;
+        }
+
+        /* القسم الرئيسي (Hero) */
+        .hero {
+            padding: 160px 0 100px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background-image: radial-gradient(circle at top right, rgba(212, 175, 55, 0.1), transparent 40%),
+                              radial-gradient(circle at bottom left, rgba(255, 255, 255, 0.05), transparent 40%);
+        }
+
+        .hero-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+        }
+
+        .hero-text {
+            flex: 1;
+        }
+
+        .hero-tag {
+            color: var(--gold);
+            font-weight: 700;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            max-width: 600px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .hero-image {
+            flex: 1;
+            position: relative;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 450px;
+            object-fit: cover;
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+            position: relative;
+            z-index: 2;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+
+        .hero-image::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: var(--gold);
+            opacity: 0.2;
+            filter: blur(50px);
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        /* الأقسام المشتركة (Sections) */
+        .section {
+            padding: 100px 0;
+        }
+
+        .section-light {
+            background-color: var(--light-bg);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .title-divider {
+            height: 4px;
+            width: 80px;
+            background-color: var(--gold);
+            margin: 0 auto;
+            border-radius: 10px;
+        }
+
+        .section-subtitle {
+            color: var(--text-muted);
+            margin-top: 15px;
+            font-size: 1.1rem;
+        }
+
+        /* المميزات (Features) */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .feature-card {
+            background-color: var(--dark-bg);
+            padding: 40px 30px;
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+        }
+
+        .feature-card:hover {
+            border-color: var(--gold);
+        }
+
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background-color: rgba(212, 175, 55, 0.1);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            color: var(--gold);
+            margin-bottom: 25px;
+            transition: var(--transition);
+        }
+
+        .feature-card:hover .feature-icon {
+            transform: scale(1.1);
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .feature-card p {
+            color: var(--text-muted);
+        }
+
+        /* الأسعار (Pricing) */
+        .pricing-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .pricing-card {
+            background-color: var(--light-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 40px;
+            width: 100%;
+            max-width: 450px;
+            transition: var(--transition);
+        }
+
+        .pricing-card.highlighted {
+            background: linear-gradient(to bottom, var(--dark-bg), var(--light-bg));
+            border: 2px solid var(--gold);
+            transform: translateY(-15px);
+            position: relative;
+            box-shadow: 0 20px 40px rgba(212, 175, 55, 0.1);
+        }
+
+        .popular-badge {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: var(--gold);
+            color: #000;
+            padding: 5px 20px;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 0.9rem;
+        }
+
+        .pricing-header h3 {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+
+        .pricing-header p {
+            color: var(--text-muted);
+            margin-bottom: 25px;
+        }
+
+        .price {
+            margin-bottom: 30px;
+        }
+
+        .price-num {
+            font-size: 4rem;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        .pricing-card.highlighted .price-num {
+            color: var(--gold);
+        }
+
+        .price-currency {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--gold);
+        }
+
+        .pricing-features {
+            margin-bottom: 30px;
+        }
+
+        .pricing-features li {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .pricing-features i.fa-check {
+            color: var(--gold);
+        }
+
+        .pricing-features i.fa-times {
+            color: #ff4d4d;
+        }
+
+        .pricing-features .disabled {
+            color: #666;
+            text-decoration: line-through;
+        }
+
+        .pricing-card .btn {
+            width: 100%;
+        }
+
+        /* معرض الأعمال (Portfolio) */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .portfolio-item {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .portfolio-item img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+            display: block;
+        }
+
+        .portfolio-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .portfolio-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.9), rgba(0,0,0,0.2), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 30px;
+        }
+
+        .portfolio-item:hover .portfolio-overlay {
+            opacity: 1;
+        }
+
+        .portfolio-overlay h4 {
+            color: var(--gold);
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        .portfolio-overlay p {
+            color: #ccc;
+            font-size: 0.9rem;
+        }
+
+        /* نافذة إضافة عمل (Modal) للوحة التحكم */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal.active {
+            display: flex;
+        }
+        .modal-content {
+            background: var(--light-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 40px;
+            width: 90%;
+            max-width: 500px;
+            position: relative;
+        }
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--gold);
+            font-weight: 600;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            background: var(--dark-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            color: var(--text-main);
+            font-family: var(--font-family);
+        }
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--gold);
+        }
+        
+        .admin-controls {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        /* الإحصائيات (Stats) */
+        .stats {
+            padding: 60px 0;
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+
+        .stat-num {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--gold);
+            line-height: 1;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        /* اتصل بنا (Contact) */
+        .contact {
+            background: linear-gradient(135deg, var(--gold), #997a00);
+            color: #000;
+            text-align: center;
+            position: relative;
+        }
+        
+        .contact::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23000000' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.5;
+        }
+
+        .contact-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .contact h2 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .contact p {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            font-weight: 600;
+            opacity: 0.9;
+        }
+
+        .contact-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn-black {
+            background-color: #000;
+            color: #fff;
+        }
+        .btn-black:hover {
+            background-color: #222;
+            color: var(--gold);
+        }
+
+        .btn-glass {
+            background-color: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(0, 0, 0, 0.2);
+            color: #000;
+        }
+        .btn-glass:hover {
+            background-color: rgba(255, 255, 255, 0.4);
+        }
+
+        /* الفوتر (Footer) */
+        footer {
+            background-color: #050505;
+            padding: 40px 0;
+            border-top: 1px solid #1a1a1a;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            color: var(--text-muted);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-icons a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--light-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .social-icons a:hover {
+            background-color: var(--gold);
+            color: #000;
+        }
+
+        /* التجاوب مع الشاشات (Responsive Design) */
+        @media (max-width: 992px) {
+            .hero-content {
+                flex-direction: column;
+                text-align: center;
+                padding-top: 40px;
+            }
+            .hero-buttons {
+                justify-content: center;
+            }
+            .pricing-card.highlighted {
+                transform: translateY(0);
             }
         }
-    </script>
 
-    <!-- FontAwesome & Google Fonts -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
-
-    <style>
-        body { font-family: 'Tajawal', sans-serif; }
-        .fade-in { animation: fadeIn 0.3s ease-in-out; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-        /* Toast Animations */
-        .toast-enter { animation: slideInRight 0.4s forwards; }
-        .toast-exit { animation: fadeOut 0.4s forwards; }
-        @keyframes slideInRight { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
-        @keyframes fadeOut { from { opacity: 1; } to { opacity: 0; } }
-        /* Scrollbar */
-        ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: transparent; }
-        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
-        .dark ::-webkit-scrollbar-thumb { background: #475569; }
+        @media (max-width: 768px) {
+            .nav-links, .header-cta {
+                display: none;
+            }
+            .mobile-menu-btn {
+                display: block;
+            }
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .hero-buttons {
+                flex-direction: column;
+            }
+            .contact h2 {
+                font-size: 2rem;
+            }
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
     </style>
 </head>
-<body class="bg-gray-50 dark:bg-dark text-gray-800 dark:text-gray-200 min-h-screen flex flex-col transition-colors duration-300">
+<body>
 
-    <!-- شريط التنقل (نظيف للزوار، يظهر أدوات الإدارة للمدير فقط) -->
-    <nav class="bg-white dark:bg-darkCard shadow-sm sticky top-0 z-40 transition-colors duration-300">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-16">
-                <!-- الشعار -->
-                <div class="flex-shrink-0 flex items-center cursor-pointer" onclick="app.navigate('home')">
-                    <i class="fa-solid fa-layer-group text-primary text-2xl ml-2"></i>
-                    <span class="font-bold text-xl tracking-tight hidden sm:block">Abdelhamidelmain</span>
+    <!-- شريط التنقل -->
+    <header>
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <i class="fa-solid fa-pen-nib"></i>
+                Abdelhamid elmain
+            </a>
+            
+            <nav class="nav-links">
+                <a href="#home">الرئيسية</a>
+                <a href="#features">مميزاتنا</a>
+                <a href="#pricing">الأسعار</a>
+                <a href="#portfolio">أعمالنا</a>
+            </nav>
+
+            <a href="#contact" class="btn btn-primary header-cta">تواصل معنا</a>
+
+            <button class="mobile-menu-btn" id="mobileBtn">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- القائمة الخاصة بالهاتف -->
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="#home">الرئيسية</a>
+            <a href="#features">مميزاتنا</a>
+            <a href="#pricing">الأسعار</a>
+            <a href="#portfolio">أعمالنا</a>
+            <a href="#contact" style="color: var(--gold);">تواصل معنا</a>
+        </div>
+    </header>
+
+    <!-- القسم الرئيسي -->
+    <section id="home" class="hero">
+        <div class="container hero-content">
+            <div class="hero-text">
+                <span class="hero-tag">ارتقِ بعلامتك التجارية</span>
+                <h1>نصمم هويتك البصرية بأسلوب <span class="gradient-text">عصري ومبتكر</span></h1>
+                <p>حول فكرتك إلى علامة تجارية تلفت الأنظار بأسعار تنافسية تناسب الجميع. جودة احترافية ولمسة فنية تميزك عن منافسيك.</p>
+                <div class="hero-buttons">
+                    <a href="#pricing" class="btn btn-primary">
+                        ابدأ الآن بـ 49 درهم <i class="fa-solid fa-arrow-left"></i>
+                    </a>
+                    <a href="#portfolio" class="btn btn-outline">شاهد أعمالنا</a>
                 </div>
-                
-                <!-- أدوات التنقل -->
-                <div class="flex items-center gap-3">
-                    <!-- تظهر هذه الأزرار للمسؤول فقط -->
-                    <button id="btn-dashboard" onclick="app.navigate('dashboard')" class="hidden px-4 py-2 text-sm font-medium text-white bg-primary rounded-lg hover:bg-blue-600 transition">
-                        <i class="fa-solid fa-chart-line ml-1"></i> لوحة التحكم
-                    </button>
-                    <button id="btn-logout" onclick="app.logout()" class="hidden px-4 py-2 text-sm font-medium text-red-600 bg-red-50 dark:bg-red-900/30 hover:bg-red-100 dark:hover:bg-red-900/50 rounded-lg transition">
-                        <i class="fa-solid fa-sign-out-alt ml-1"></i> خروج
-                    </button>
+            </div>
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1626785776985-610630438173?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="[صورة لمساحة عمل تصميم جرافيك]">
+            </div>
+        </div>
+    </section>
 
-                    <!-- زر الوضع الليلي (متاح للجميع) -->
-                    <button id="theme-toggle" class="p-2 rounded-lg bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors focus:outline-none">
-                        <i id="theme-icon" class="fa-solid fa-moon text-gray-600 dark:text-gray-300"></i>
-                    </button>
+    <!-- المميزات -->
+    <section id="features" class="section section-light">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">لماذا تختار خدماتنا؟</h2>
+                <div class="title-divider"></div>
+                <p class="section-subtitle">نجمع بين الاحترافية في التصميم والأسعار التي تناسب ميزانيتك لضمان أفضل تجربة.</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fa-solid fa-gem"></i></div>
+                    <h3>جودة احترافية</h3>
+                    <p>تصاميم إبداعية وفريدة تعكس رؤيتك بدقة، وتمنح علامتك التجارية مظهراً احترافياً وموثوقاً أمام عملائك.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fa-solid fa-stopwatch"></i></div>
+                    <h3>سرعة التنفيذ</h3>
+                    <p>نقدر قيمة وقتك، لذا نلتزم بالمواعيد بشكل صارم لضمان إطلاق مشروعك أو حملتك في الوقت المحدد.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fa-solid fa-tags"></i></div>
+                    <h3>أسعار منافسة</h3>
+                    <p>نقدم باقات مدروسة بعناية بأسعار تبدأ من 49 درهم إلى 99 درهم تناسب جميع الاحتياجات والميزانيات.</p>
                 </div>
             </div>
         </div>
-    </nav>
+    </section>
 
-    <!-- حاوية الإشعارات Toast -->
-    <div id="toast-container" class="fixed top-20 right-4 z-50 flex flex-col gap-2"></div>
-
-    <!-- المحتوى الرئيسي -->
-    <main class="flex-grow flex flex-col relative">
-        
-        <!-- ================= [1] الصفحة الرئيسية (للجميع) ================= -->
-        <section id="view-home" class="view-section flex-grow flex flex-col fade-in overflow-y-auto">
-            
-            <!-- قسم الترحيب -->
-            <div class="w-full bg-gradient-to-br from-blue-50 via-white to-gray-50 dark:from-gray-900 dark:via-darkCard dark:to-dark py-20 px-4 sm:px-6 text-center border-b border-gray-100 dark:border-gray-800">
-                <div class="max-w-4xl mx-auto mt-4">
-                    <span class="inline-block py-1 px-3 rounded-full bg-blue-100 dark:bg-gray-800 text-primary dark:text-blue-400 text-sm font-semibold mb-6">
-                        الإبداع والاحترافية
-                    </span>
-                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-gray-900 dark:text-white mb-6 leading-tight">
-                        ✨ لأن كل علامة تجارية تستحق <br class="hidden md:block">
-                        <span class="text-transparent bg-clip-text bg-gradient-to-l from-primary to-secondary">هوية تليق بها</span>
-                    </h1>
-                    <p class="text-lg md:text-xl text-gray-600 dark:text-gray-400 mb-10 max-w-2xl mx-auto leading-relaxed">
-                        أحوّل أفكارك إلى تصاميم احترافية تعكس هوية مشروعك وتمنحه حضورًا مميزًا في السوق الرقمي.
-                    </p>
-                    
-                    <div class="flex justify-center items-center gap-4 mb-8">
-                        <a href="https://wa.me/212627945906" target="_blank" class="w-full sm:w-auto inline-flex justify-center items-center gap-2 px-8 py-3.5 bg-[#25D366] text-white font-bold rounded-full shadow-lg shadow-green-500/30 hover:bg-[#20bd5a] hover:-translate-y-1 transition-all">
-                            <i class="fa-brands fa-whatsapp text-xl"></i> تواصل معي عبر الواتساب
-                        </a>
-                    </div>
-                </div>
+    <!-- الأسعار -->
+    <section id="pricing" class="section relative">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">باقات الأسعار</h2>
+                <div class="title-divider"></div>
+                <p class="section-subtitle">اختر الباقة التي تتناسب مع احتياجات مشروعك. أسعار شفافة وبدون رسوم خفية.</p>
             </div>
 
-            <!-- قسم الخدمات -->
-            <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 py-16">
-                <div class="text-center mb-12">
-                    <h2 class="text-3xl font-bold text-gray-800 dark:text-white mb-4">أقدّم خدمات احترافية في</h2>
-                    <div class="w-24 h-1 bg-primary mx-auto rounded-full"></div>
-                </div>
-                
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                    <div class="bg-white dark:bg-darkCard p-8 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 text-center hover:shadow-xl hover:-translate-y-2 transition-all duration-300 group">
-                        <div class="w-20 h-20 bg-blue-50 dark:bg-gray-800 rounded-2xl flex items-center justify-center mx-auto mb-6 text-4xl group-hover:scale-110 transition-transform">🎨</div>
-                        <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-3">تصميم الشعارات</h3>
-                        <p class="text-sm text-gray-500 dark:text-gray-400">تصميم (Logo) فريد ومبتكر يعبر عن جوهر علامتك التجارية ورؤيتها.</p>
+            <div class="pricing-container">
+                <!-- الباقة الأولى -->
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3>الباقة الأساسية</h3>
+                        <p>مثالية للشركات الناشئة والأفراد.</p>
                     </div>
-                    <div class="bg-white dark:bg-darkCard p-8 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 text-center hover:shadow-xl hover:-translate-y-2 transition-all duration-300 group">
-                        <div class="w-20 h-20 bg-purple-50 dark:bg-gray-800 rounded-2xl flex items-center justify-center mx-auto mb-6 text-4xl group-hover:scale-110 transition-transform">🖌️</div>
-                        <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-3">الهوية البصرية</h3>
-                        <p class="text-sm text-gray-500 dark:text-gray-400">بناء هوية بصرية متكاملة (ألوان، خطوط، قوالب) تضمن تناسق ظهورك.</p>
+                    <div class="price">
+                        <span class="price-num">49</span>
+                        <span class="price-currency">درهم</span>
                     </div>
-                    <div class="bg-white dark:bg-darkCard p-8 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 text-center hover:shadow-xl hover:-translate-y-2 transition-all duration-300 group">
-                        <div class="w-20 h-20 bg-pink-50 dark:bg-gray-800 rounded-2xl flex items-center justify-center mx-auto mb-6 text-4xl group-hover:scale-110 transition-transform">📱</div>
-                        <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-3">منشورات السوشيال</h3>
-                        <p class="text-sm text-gray-500 dark:text-gray-400">تصميم منشورات إبداعية وجذابة لمنصات التواصل الاجتماعي تزيد من تفاعل جمهورك.</p>
-                    </div>
-                    <div class="bg-white dark:bg-darkCard p-8 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 text-center hover:shadow-xl hover:-translate-y-2 transition-all duration-300 group">
-                        <div class="w-20 h-20 bg-secondary/10 dark:bg-gray-800 rounded-2xl flex items-center justify-center mx-auto mb-6 text-4xl group-hover:scale-110 transition-transform">💻</div>
-                        <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-3">المشاريع الرقمية</h3>
-                        <p class="text-sm text-gray-500 dark:text-gray-400">تصميم وتطوير واجهات المستخدم (UI/UX) للمواقع والتطبيقات بأحدث التقنيات.</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- قسم معرض الأعمال -->
-            <div id="portfolio-section" class="w-full bg-white dark:bg-darkCard py-16 border-t border-gray-100 dark:border-gray-800">
-                <div class="max-w-7xl mx-auto px-4 sm:px-6">
-                    <div class="text-center mb-12">
-                        <span class="inline-block py-1 px-3 rounded-full bg-blue-100 dark:bg-gray-800 text-primary dark:text-blue-400 text-sm font-semibold mb-3">
-                            معرض الأعمال
-                        </span>
-                        <h2 class="text-3xl md:text-4xl font-bold text-gray-800 dark:text-white mb-4">أحدث تصميماتي وتطبيقاتي</h2>
-                        <div class="w-24 h-1 bg-primary mx-auto rounded-full"></div>
-                    </div>
-                    
-                    <div id="public-portfolio-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                        <div class="col-span-full text-center text-gray-500 py-10">
-                            <i class="fa-solid fa-spinner fa-spin text-4xl mb-3"></i><br>جاري تحميل الأعمال...
-                        </div>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- تذييل الصفحة - زر الدخول السري هنا -->
-            <footer class="mt-auto w-full py-8 border-t border-gray-200 dark:border-gray-800 bg-white dark:bg-darkCard">
-                <div class="text-center text-gray-600 dark:text-gray-400 font-medium">
-                    تطوير وإبداع: 
-                    <!-- بالنقر المزدوج على الاسم، تفتح واجهة تسجيل الدخول -->
-                    <span class="text-primary font-bold text-lg cursor-pointer select-none" ondblclick="app.openAuth()">عبد الحميد المين</span>
-                </div>
-            </footer>
-
-        </section>
-
-        <!-- ================= [2] صفحة المصادقة وتسجيل الدخول ================= -->
-        <section id="view-auth" class="view-section hidden flex-grow flex justify-center items-center p-6 fade-in bg-gray-50 dark:bg-dark">
-            <div class="bg-white dark:bg-darkCard p-8 rounded-2xl shadow-xl max-w-md w-full border border-gray-100 dark:border-gray-800 relative">
-                <!-- زر إغلاق والعودة للرئيسية -->
-                <button onclick="app.navigate('home')" class="absolute top-4 left-4 text-gray-400 hover:text-gray-700 dark:hover:text-white transition">
-                    <i class="fa-solid fa-times text-xl"></i>
-                </button>
-
-                <div class="text-center mb-8">
-                    <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-2" id="auth-title">تسجيل الدخول</h2>
-                    <p class="text-gray-500 dark:text-gray-400 text-sm" id="auth-subtitle">يرجى إدخال بياناتك للوصول للوحة التحكم.</p>
-                </div>
-                
-                <form id="auth-form" onsubmit="app.handleAuth(event)" class="space-y-5">
-                    <!-- حقل الاسم (يظهر فقط في حالة إنشاء حساب جديد) -->
-                    <div id="auth-name-group" class="hidden">
-                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">الاسم الكامل</label>
-                        <input type="text" id="auth-name" class="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary outline-none transition">
-                    </div>
-                    
-                    <div>
-                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">البريد الإلكتروني</label>
-                        <input type="email" id="auth-email" required class="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary outline-none transition" dir="ltr">
-                    </div>
-                    
-                    <div>
-                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">كلمة المرور</label>
-                        <input type="password" id="auth-pass" required minlength="6" class="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary outline-none transition" dir="ltr">
-                    </div>
-                    
-                    <button type="submit" id="btn-auth-submit" class="w-full py-3 bg-primary text-white font-bold rounded-lg hover:bg-blue-600 transition shadow-lg shadow-blue-500/30">
-                        دخول <i class="fa-solid fa-arrow-left-long ml-2"></i>
-                    </button>
-                    
-                    <div class="text-center mt-4 border-t border-gray-100 dark:border-gray-700 pt-4">
-                        <button type="button" onclick="app.toggleAuthMode()" id="btn-auth-toggle" class="text-sm text-primary hover:underline font-medium">
-                            ليس لديك حساب؟ إنشاء حساب جديد
-                        </button>
-                    </div>
-                </form>
-            </div>
-        </section>
-
-        <!-- ================= [3] لوحة التحكم (Dashboard) ================= -->
-        <section id="view-dashboard" class="view-section hidden flex-grow bg-gray-100 dark:bg-gray-900 fade-in">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col md:flex-row gap-6">
-                
-                <!-- القائمة الجانبية -->
-                <aside class="w-full md:w-64 shrink-0 bg-white dark:bg-darkCard rounded-2xl shadow-sm p-4 border border-gray-200 dark:border-gray-800 h-fit">
-                    <div class="text-center pb-4 border-b border-gray-100 dark:border-gray-700 mb-4">
-                        <div class="w-16 h-16 bg-blue-100 dark:bg-gray-700 rounded-full flex items-center justify-center mx-auto mb-2 text-primary text-2xl font-bold" id="dash-avatar">M</div>
-                        <h3 class="font-bold text-gray-900 dark:text-white" id="dash-name">المستخدم</h3>
-                        <p class="text-xs text-gray-500 dark:text-gray-400" id="dash-role-text">الصلاحية</p>
-                    </div>
-                    <ul class="space-y-2">
-                        <li>
-                            <button onclick="app.switchDashTab('items')" id="tab-items" class="dash-tab w-full flex items-center gap-3 px-4 py-2 rounded-lg bg-blue-50 text-primary dark:bg-gray-800 dark:text-blue-400 transition font-medium">
-                                <i class="fa-solid fa-boxes-stacked w-5"></i> إدارة المحتوى
-                            </button>
-                        </li>
+                    <ul class="pricing-features">
+                        <li><i class="fa-solid fa-check"></i> تصميم شعار (Logo) مبتكر</li>
+                        <li><i class="fa-solid fa-check"></i> تسليم بصيغ عالية الجودة</li>
+                        <li><i class="fa-solid fa-check"></i> تعديلين (2) مجانيين</li>
+                        <li class="disabled"><i class="fa-solid fa-times"></i> تصميم غلاف السوشيال ميديا</li>
+                        <li class="disabled"><i class="fa-solid fa-times"></i> الملفات المصدرية المفتوحة</li>
                     </ul>
-                </aside>
+                    <a href="#contact" class="btn btn-outline">اطلب الباقة الأساسية</a>
+                </div>
 
-                <!-- منطقة العرض الرئيسية -->
-                <div class="flex-grow bg-white dark:bg-darkCard rounded-2xl shadow-sm p-6 border border-gray-200 dark:border-gray-800 min-h-[500px]">
-                    <div id="panel-items" class="dash-panel fade-in">
-                        <div class="flex flex-col sm:flex-row justify-between items-center gap-4 mb-6">
-                            <h2 class="text-2xl font-bold text-gray-800 dark:text-white"><i class="fa-solid fa-database text-primary ml-2"></i> إدارة الأعمال</h2>
-                            <button onclick="app.openItemModal()" class="px-4 py-2 bg-secondary text-white rounded-lg hover:bg-green-600 transition shadow-md">
-                                <i class="fa-solid fa-plus ml-1"></i> إضافة مشروع جديد
-                            </button>
-                        </div>
-                        
-                        <div class="flex flex-col sm:flex-row gap-3 mb-6 bg-gray-50 dark:bg-gray-800 p-3 rounded-xl border border-gray-200 dark:border-gray-700">
-                            <div class="relative flex-grow">
-                                <i class="fa-solid fa-search absolute right-3 top-3 text-gray-400"></i>
-                                <input type="text" id="search-input" oninput="app.renderItems()" placeholder="بحث في العنوان أو الوصف..." class="w-full pr-10 pl-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary outline-none transition">
-                            </div>
-                        </div>
-
-                        <div id="items-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                            <!-- بيانات لوحة التحكم -->
-                        </div>
+                <!-- الباقة الثانية (المميزة) -->
+                <div class="pricing-card highlighted">
+                    <div class="popular-badge">الأكثر طلباً</div>
+                    <div class="pricing-header">
+                        <h3>الباقة الشاملة</h3>
+                        <p>للمشاريع التي تبحث عن هوية متكاملة.</p>
                     </div>
+                    <div class="price">
+                        <span class="price-num">99</span>
+                        <span class="price-currency">درهم</span>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><i class="fa-solid fa-check"></i> تصميم شعار (Logo) احترافي</li>
+                        <li><i class="fa-solid fa-check"></i> جميع الصيغ (PNG, JPG, PDF)</li>
+                        <li><i class="fa-solid fa-check"></i> تعديلات غير محدودة حتى الرضا</li>
+                        <li><i class="fa-solid fa-check"></i> تصميم غلاف لصفحات التواصل</li>
+                        <li><i class="fa-solid fa-check"></i> تصميم 3 منشورات إعلانية</li>
+                        <li><i class="fa-solid fa-check"></i> تسليم الملفات المصدرية المفتوحة</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-primary">اطلب الباقة الشاملة</a>
                 </div>
             </div>
-        </section>
+        </div>
+    </section>
 
-    </main>
-
-    <!-- ================= نافذة إضافة/تعديل عنصر (Modal) ================= -->
-    <div id="item-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 transition-opacity">
-        <div class="bg-white dark:bg-darkCard p-6 rounded-2xl shadow-2xl w-full max-w-lg transform scale-95 transition-transform" id="item-modal-content">
-            <div class="flex justify-between items-center mb-5 border-b border-gray-100 dark:border-gray-700 pb-3">
-                <h3 class="text-xl font-bold text-gray-900 dark:text-white" id="modal-title">إضافة عنصر جديد</h3>
-                <button onclick="app.closeItemModal()" class="text-gray-400 hover:text-red-500 transition"><i class="fa-solid fa-times text-xl"></i></button>
+    <!-- معرض الأعمال -->
+    <section id="portfolio" class="section section-light">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">معرض أعمالنا</h2>
+                <div class="title-divider"></div>
+                <p class="section-subtitle">نظرة سريعة على بعض المشاريع التي قمنا بإنجازها لعملائنا.</p>
             </div>
-            <form id="item-form" onsubmit="app.saveItem(event)" class="space-y-4">
-                <input type="hidden" id="item-id">
-                <div>
-                    <label class="block text-sm font-medium mb-1">عنوان المشروع</label>
-                    <input type="text" id="item-title" required class="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-white outline-none focus:border-primary">
+
+            <!-- زر إضافة عمل جديد وزر تسجيل الخروج -->
+            <div class="admin-controls">
+                <button id="openAddModalBtn" class="btn btn-primary">
+                    <i class="fa-solid fa-plus"></i> نشر عمل جديد
+                </button>
+                <button id="logoutBtn" class="btn btn-outline" style="display: none; margin-right: 10px;">
+                    <i class="fa-solid fa-sign-out-alt"></i> تسجيل الخروج
+                </button>
+            </div>
+
+            <div class="portfolio-grid" id="portfolioGrid">
+                <!-- سيتم جلب الأعمال من قاعدة البيانات هنا -->
+                <p style="text-align: center; grid-column: 1/-1; color: var(--gold);">جاري تحميل الأعمال من قاعدة البيانات...</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- الإحصائيات -->
+    <section class="stats">
+        <div class="container stats-grid">
+            <div>
+                <div class="stat-num">+150</div>
+                <div class="stat-label">عميل سعيد</div>
+            </div>
+            <div>
+                <div class="stat-num">+300</div>
+                <div class="stat-label">مشروع منجز</div>
+            </div>
+            <div>
+                <div class="stat-num">99</div>
+                <div class="stat-label">درهم كحد أقصى</div>
+            </div>
+            <div>
+                <div class="stat-num">24h</div>
+                <div class="stat-label">سرعة استجابة</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- اتصل بنا -->
+    <section id="contact" class="section contact">
+        <div class="container contact-content">
+            <h2>هل أنت مستعد للبدء؟</h2>
+            <p>لا تدع ميزانيتك تقف عائقاً أمام إطلاق مشروعك بمظهر احترافي. تواصل معنا الآن باسم Abdelhamid elmain واطلب باقتك.</p>
+            
+            <div class="contact-buttons">
+                <a href="https://wa.me/212600000000" target="_blank" class="btn btn-black">
+                    <i class="fa-brands fa-whatsapp text-green-500" style="font-size: 1.3rem;"></i> تواصل عبر الواتساب
+                </a>
+                <a href="mailto:contact@abdelhamidelmain.com" class="btn btn-glass">
+                    <i class="fa-solid fa-envelope"></i> راسلنا عبر الإيميل
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفوتر -->
+    <footer>
+        <div class="container footer-content">
+            <div class="logo">
+                <i class="fa-solid fa-pen-nib"></i>
+                Abdelhamid elmain
+            </div>
+            
+            <p>جميع الحقوق محفوظة &copy; 2024 Abdelhamid elmain.</p>
+            
+            <div class="social-icons">
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#"><i class="fa-brands fa-behance"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- نافذة تسجيل الدخول (Login Modal) -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <button class="close-modal" id="closeLoginModalBtn"><i class="fa-solid fa-times"></i></button>
+            <h3 style="margin-bottom: 20px; color: var(--gold); font-size: 1.5rem;">تسجيل الدخول كمسؤول</h3>
+            <p style="color: var(--text-muted); margin-bottom: 20px;">يرجى تسجيل الدخول بحساب المسؤول للتمكن من نشر أعمال جديدة.</p>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="adminEmail">البريد الإلكتروني</label>
+                    <input type="email" id="adminEmail" required placeholder="admin@abdelhamidelmain.com">
                 </div>
-                <div>
-                    <label class="block text-sm font-medium mb-1">وصف المشروع</label>
-                    <textarea id="item-desc" required rows="3" class="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-white outline-none focus:border-primary"></textarea>
+                <div class="form-group">
+                    <label for="adminPassword">كلمة المرور</label>
+                    <input type="password" id="adminPassword" required placeholder="••••••••">
                 </div>
-                <div>
-                    <label class="block text-sm font-medium mb-1">صورة المشروع (سيتم ضغطها)</label>
-                    <input type="file" id="item-image" accept="image/*" class="w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 dark:file:bg-gray-700 dark:file:text-blue-400">
-                    <img id="image-preview" class="hidden mt-2 rounded-lg h-32 object-cover border border-gray-200 dark:border-gray-600">
-                    <input type="hidden" id="item-image-base64">
-                </div>
-                <div class="pt-2">
-                    <button type="submit" id="btn-save-item" class="w-full py-2.5 bg-primary text-white font-bold rounded-lg hover:bg-blue-600 transition flex justify-center items-center gap-2">
-                        <i class="fa-solid fa-cloud-arrow-up"></i> حفظ ونشر
-                    </button>
-                </div>
+                <div id="loginError" style="color: #ff4d4d; margin-bottom: 15px; display: none;">البريد الإلكتروني أو كلمة المرور غير صحيحة.</div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 10px;">تسجيل الدخول</button>
             </form>
         </div>
     </div>
 
-    <!-- Firebase SDKs -->
+    <!-- نافذة إضافة عمل جديد (Modal) -->
+    <div class="modal" id="addWorkModal">
+        <div class="modal-content">
+            <button class="close-modal" id="closeAddModalBtn"><i class="fa-solid fa-times"></i></button>
+            <h3 style="margin-bottom: 20px; color: var(--gold); font-size: 1.5rem;">نشر مشروع جديد</h3>
+            <form id="addWorkForm">
+                <div class="form-group">
+                    <label for="imgUrl">رابط صورة العمل (URL)</label>
+                    <input type="url" id="imgUrl" required placeholder="https://example.com/image.jpg">
+                </div>
+                <div class="form-group">
+                    <label for="workTitle">عنوان العمل</label>
+                    <input type="text" id="workTitle" required placeholder="مثال: تصميم شعار شركة إكس">
+                </div>
+                <div class="form-group">
+                    <label for="workSubtitle">وصف قصير</label>
+                    <input type="text" id="workSubtitle" required placeholder="مثال: هوية بصرية متكاملة">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 10px;">نشر في الموقع</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- سكريبت (JavaScript) -->
+    <script>
+        // إعداد زر القائمة للهواتف
+        const mobileBtn = document.getElementById('mobileBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('active');
+        });
+
+        // إغلاق القائمة عند النقر على أي رابط داخلها
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+            });
+        });
+
+        // إعدادات النوافذ (Modals)
+        const addModal = document.getElementById('addWorkModal');
+        const loginModal = document.getElementById('loginModal');
+        const closeAddModalBtn = document.getElementById('closeAddModalBtn');
+        const closeLoginModalBtn = document.getElementById('closeLoginModalBtn');
+
+        closeAddModalBtn.addEventListener('click', () => addModal.classList.remove('active'));
+        closeLoginModalBtn.addEventListener('click', () => loginModal.classList.remove('active'));
+        
+        window.addEventListener('click', (e) => {
+            if (e.target === addModal) addModal.classList.remove('active');
+            if (e.target === loginModal) loginModal.classList.remove('active');
+        });
+    </script>
+
+    <!-- سكريبت Firebase (قاعدة البيانات) -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, onAuthStateChanged, signInAnonymously, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, collection, doc, setDoc, getDoc, onSnapshot, addDoc, deleteDoc, updateDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { getAuth, signInWithCustomToken, signInAnonymously, onAuthStateChanged, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, addDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
+        // إعدادات Firebase الخاصة بك
         const firebaseConfig = {
-  apiKey: "AIzaSyAusJ_EHAsmKoNMJD55jm7EiJ1Q89lmk50",
-  authDomain: "gistion-stock.firebaseapp.com",
-  projectId: "gistion-stock",
-  storageBucket: "gistion-stock.firebasestorage.app",
-  messagingSenderId: "797774852688",
-  appId: "1:797774852688:web:e1cff3757455a6448cd755",
-  measurementId: "G-M7L6MJZMJJ"
-};
+            apiKey: "AIzaSyAusJ_EHAsmKoNMJD55jm7EiJ1Q89lmk50",
+            authDomain: "gistion-stock.firebaseapp.com",
+            projectId: "gistion-stock",
+            storageBucket: "gistion-stock.firebasestorage.app",
+            messagingSenderId: "797774852688",
+            appId: "1:797774852688:web:e1cff3757455a6448cd755",
+            measurementId: "G-M7L6MJZMJJ"
+        };
+        const appId = 'abdelhamid-portfolio'; // معرف التطبيق لتنظيم قاعدة البيانات
         
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'main-digital-app';
-        const firebaseApp = initializeApp(firebaseConfig);
-        const auth = getAuth(firebaseApp);
-        const db = getFirestore(firebaseApp);
+        if (Object.keys(firebaseConfig).length > 0) {
+            const app = initializeApp(firebaseConfig);
+            const auth = getAuth(app);
+            const db = getFirestore(app);
+            
+            let currentUser = null;
+            let isAdmin = false;
 
-        window.app = {
-            currentUser: null,
-            userProfile: null,
-            items: [],
-            unsubs: [],
-
-            // التوجيه
-            navigate: function(viewId) {
-                document.querySelectorAll('.view-section').forEach(el => el.classList.add('hidden'));
-                document.getElementById(`view-${viewId}`).classList.remove('hidden');
-                window.scrollTo(0, 0);
-            },
-
-            // الإشعارات
-            showToast: function(message, type = 'success') {
-                const container = document.getElementById('toast-container');
-                const toast = document.createElement('div');
-                const colors = type === 'success' ? 'bg-secondary' : type === 'error' ? 'bg-red-500' : 'bg-primary';
-                const icon = type === 'success' ? 'fa-check-circle' : type === 'error' ? 'fa-circle-xmark' : 'fa-info-circle';
-                
-                toast.className = `${colors} text-white px-4 py-3 rounded-lg shadow-lg flex items-center gap-3 toast-enter max-w-sm w-full`;
-                toast.innerHTML = `<i class="fa-solid ${icon} text-lg"></i><span class="font-medium text-sm">${message}</span>`;
-                
-                container.appendChild(toast);
-                setTimeout(() => {
-                    toast.classList.replace('toast-enter', 'toast-exit');
-                    setTimeout(() => toast.remove(), 400);
-                }, 4000); // زيادة مدة عرض الخطأ ليقرأه المستخدم
-            },
-
-            // ضغط الصور
-            processImage: function(file) {
-                return new Promise((resolve) => {
-                    if (!file) return resolve(null);
-                    const reader = new FileReader();
-                    reader.onload = (e) => {
-                        const img = new Image();
-                        img.onload = () => {
-                            const canvas = document.createElement('canvas');
-                            const MAX_WIDTH = 600; 
-                            const scale = img.width > MAX_WIDTH ? MAX_WIDTH / img.width : 1;
-                            canvas.width = img.width * scale;
-                            canvas.height = img.height * scale;
-                            const ctx = canvas.getContext('2d');
-                            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-                            resolve(canvas.toDataURL('image/jpeg', 0.6));
-                        };
-                        img.src = e.target.result;
-                    };
-                    reader.readAsDataURL(file);
-                });
-            },
-
-            // إدارة النوافذ والتبويبات
-            switchDashTab: function(tab) {
-                document.querySelectorAll('.dash-panel').forEach(el => el.classList.add('hidden'));
-                document.getElementById(`panel-${tab}`).classList.remove('hidden');
-            },
-
-            // فتح واجهة المصادقة السري
-            openAuth: function() {
-                // إذا كان مسجلاً الدخول بالفعل، يذهب للوحة، وإلا للمصادقة
-                if (this.currentUser && !this.currentUser.isAnonymous) {
-                    this.navigate('dashboard');
-                } else {
-                    this.navigate('auth');
-                }
-            },
-
-            // تبديل بين وضع (دخول / تسجيل)
-            toggleAuthMode: function() {
-                const nameGroup = document.getElementById('auth-name-group');
-                const title = document.getElementById('auth-title');
-                const subtitle = document.getElementById('auth-subtitle');
-                const btnSubmit = document.getElementById('btn-auth-submit');
-                const btnToggle = document.getElementById('btn-auth-toggle');
-                
-                if (nameGroup.classList.contains('hidden')) {
-                    // تحويل إلى إنشاء حساب
-                    nameGroup.classList.remove('hidden');
-                    title.innerText = 'إنشاء حساب جديد';
-                    subtitle.innerText = 'أدخل بياناتك لإنشاء حساب المدير';
-                    btnSubmit.innerHTML = 'إنشاء حساب <i class="fa-solid fa-user-plus ml-2"></i>';
-                    btnToggle.innerText = 'لديك حساب بالفعل؟ تسجيل الدخول';
-                } else {
-                    // تحويل إلى تسجيل دخول
-                    nameGroup.classList.add('hidden');
-                    title.innerText = 'تسجيل الدخول';
-                    subtitle.innerText = 'يرجى إدخال بياناتك للوصول للوحة التحكم.';
-                    btnSubmit.innerHTML = 'دخول <i class="fa-solid fa-arrow-left-long ml-2"></i>';
-                    btnToggle.innerText = 'ليس لديك حساب؟ إنشاء حساب جديد';
-                }
-            },
-
-            // معالجة تسجيل الدخول أو إنشاء الحساب مع نظام أخطاء ذكي
-            handleAuth: async function(e) {
-                e.preventDefault();
-                const isLogin = document.getElementById('auth-name-group').classList.contains('hidden');
-                const email = document.getElementById('auth-email').value;
-                const pass = document.getElementById('auth-pass').value;
-                const name = document.getElementById('auth-name').value;
-                const btn = document.getElementById('btn-auth-submit');
-
-                btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> جاري المعالجة...';
-                btn.disabled = true;
-
+            // 1. تسجيل الدخول والمصادقة
+            const initAuth = async () => {
                 try {
-                    if (isLogin) {
-                        await signInWithEmailAndPassword(auth, email, pass);
-                        app.showToast('تم تسجيل الدخول بنجاح!');
+                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                        try {
+                            await signInWithCustomToken(auth, __initial_auth_token);
+                        } catch (e) {
+                            await signInAnonymously(auth);
+                        }
                     } else {
-                        // إنشاء حساب جديد
-                        const userCred = await createUserWithEmailAndPassword(auth, email, pass);
-                        
-                        // حفظ بيانات المستخدم في قاعدة البيانات كـ Admin
-                        await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'users', userCred.user.uid), {
-                            name: name || 'المدير',
-                            role: 'admin',
-                            createdAt: Date.now()
-                        });
-                        app.showToast('تم إنشاء الحساب بنجاح!');
+                        await signInAnonymously(auth);
                     }
-                    document.getElementById('auth-form').reset();
-                    // onAuthStateChanged سيقوم بالتوجيه للوحة
                 } catch (error) {
-                    console.error("Firebase Auth Error:", error);
-                    
-                    // تحليل الخطأ وعرض رسالة واضحة للمستخدم
-                    let errorMsg = 'حدث خطأ غير معروف في المصادقة.';
-                    
-                    if (error.code === 'auth/email-already-in-use') {
-                        errorMsg = 'البريد الإلكتروني مسجل مسبقاً! يرجى تسجيل الدخول.';
-                    } else if (error.code === 'auth/weak-password') {
-                        errorMsg = 'كلمة المرور ضعيفة جداً. يجب أن تكون 6 أحرف على الأقل.';
-                    } else if (error.code === 'auth/user-not-found' || error.code === 'auth/wrong-password' || error.code === 'auth/invalid-credential') {
-                        errorMsg = 'البريد الإلكتروني أو كلمة المرور غير صحيحة.';
-                    } else if (error.code === 'auth/operation-not-allowed') {
-                        errorMsg = 'عذراً! ميزة (البريد الإلكتروني/كلمة المرور) غير مفعلة في مشروع Firebase الخاص بك. يرجى تفعيلها من إعدادات Authentication.';
-                    } else if (error.code === 'auth/invalid-email') {
-                        errorMsg = 'صيغة البريد الإلكتروني غير صحيحة.';
-                    }
-
-                    app.showToast(errorMsg, 'error');
-                    
-                    // إعادة الزر لحالته
-                    btn.innerHTML = isLogin ? 'دخول <i class="fa-solid fa-arrow-left-long ml-2"></i>' : 'إنشاء حساب <i class="fa-solid fa-user-plus ml-2"></i>';
-                    btn.disabled = false;
+                    console.error("خطأ في المصادقة:", error);
                 }
-            },
+            };
 
-            // تسجيل الخروج والعودة كزائر مجهول
-            logout: async function() {
+            // 2. مراقبة حالة المستخدم
+            onAuthStateChanged(auth, (user) => {
+                currentUser = user;
+                // للتبسيط، نعتبر أن أي مستخدم مسجل بالبريد (وليس مجهولاً) هو مسؤول
+                isAdmin = user && !user.isAnonymous;
+                
+                if (user) {
+                    if (isAdmin) {
+                        document.getElementById('logoutBtn').style.display = 'inline-flex';
+                    } else {
+                        document.getElementById('logoutBtn').style.display = 'none';
+                    }
+                    loadPortfolioData();
+                }
+            });
+
+            initAuth();
+
+            // التحكم بزر "نشر عمل جديد"
+            document.getElementById('openAddModalBtn').addEventListener('click', () => {
+                if (isAdmin) {
+                    // إذا كان مسؤولاً، افتح نافذة إضافة العمل مباشرة
+                    document.getElementById('addWorkModal').classList.add('active');
+                } else {
+                    // إذا لم يكن مسؤولاً، افتح نافذة تسجيل الدخول
+                    document.getElementById('loginModal').classList.add('active');
+                }
+            });
+
+            // التحكم بزر "تسجيل الخروج"
+            document.getElementById('logoutBtn').addEventListener('click', async () => {
                 try {
                     await signOut(auth);
-                    app.showToast('تم تسجيل الخروج. أنت تتصفح الآن كزائر.');
-                    app.navigate('home');
-                    await signInAnonymously(auth); // العودة لوضع الزائر لرؤية المشاريع
-                } catch(e) {
-                    console.error("Logout Error:", e);
+                    await signInAnonymously(auth); // إعادة الدخول كزائر لرؤية الأعمال
+                    alert('تم تسجيل الخروج بنجاح');
+                } catch (error) {
+                    console.error('خطأ في تسجيل الخروج', error);
                 }
-            },
+            });
 
-            // التعامل مع نافذة الإضافة
-            openItemModal: function(id = null) {
-                document.getElementById('item-form').reset();
-                document.getElementById('image-preview').classList.add('hidden');
-                document.getElementById('item-image-base64').value = '';
-                document.getElementById('item-id').value = '';
-                document.getElementById('modal-title').innerText = 'إضافة مشروع جديد';
-
-                if (id) {
-                    const item = this.items.find(i => i.id === id);
-                    if (item) {
-                        document.getElementById('item-id').value = item.id;
-                        document.getElementById('item-title').value = item.title;
-                        document.getElementById('item-desc').value = item.desc;
-                        document.getElementById('modal-title').innerText = 'تعديل المشروع';
-                        if (item.image) {
-                            document.getElementById('image-preview').src = item.image;
-                            document.getElementById('image-preview').classList.remove('hidden');
-                            document.getElementById('item-image-base64').value = item.image;
-                        }
-                    }
-                }
-                
-                const modal = document.getElementById('item-modal');
-                const content = document.getElementById('item-modal-content');
-                modal.classList.remove('hidden');
-                setTimeout(() => content.classList.replace('scale-95', 'scale-100'), 10);
-            },
-            closeItemModal: function() {
-                const modal = document.getElementById('item-modal');
-                const content = document.getElementById('item-modal-content');
-                content.classList.replace('scale-100', 'scale-95');
-                setTimeout(() => modal.classList.add('hidden'), 200);
-            },
-
-            // عرض العناصر للزوار (الصفحة الرئيسية)
-            renderPublicPortfolio: function() {
-                const grid = document.getElementById('public-portfolio-grid');
-                if (!grid) return;
-                grid.innerHTML = '';
-                
-                let sortedItems = [...this.items].sort((a, b) => b.createdAt - a.createdAt);
-
-                if (sortedItems.length === 0) {
-                    grid.innerHTML = `<div class="col-span-full text-center text-gray-500 py-10"><i class="fa-solid fa-folder-open text-4xl mb-3 opacity-50"></i><br>لم يتم إضافة أعمال بعد.</div>`;
-                    return;
-                }
-
-                sortedItems.forEach(item => {
-                    const card = document.createElement('div');
-                    card.className = "bg-white dark:bg-gray-800 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 dark:border-gray-700 overflow-hidden flex flex-col group fade-in";
-
-                    const imgHtml = item.image 
-                        ? `<img src="${item.image}" class="w-full h-56 object-cover border-b border-gray-100 dark:border-gray-700 group-hover:scale-105 transition-transform duration-500">` 
-                        : `<div class="w-full h-56 bg-gray-100 dark:bg-gray-700 flex items-center justify-center text-gray-400"><i class="fa-regular fa-image text-5xl"></i></div>`;
-
-                    // رسالة واتساب مجهزة تحمل اسم المشروع
-                    const whatsappMsg = encodeURIComponent(`مرحباً أستاذ عبد الحميد، أعجبني تصميم "${item.title}" في معرض أعمالك وأرغب في طلب تصميم مشابه.`);
-
-                    card.innerHTML = `
-                        <div class="overflow-hidden relative">
-                            ${imgHtml}
-                        </div>
-                        <div class="p-6 flex-grow flex flex-col bg-white dark:bg-darkCard relative z-10">
-                            <h3 class="font-bold text-xl text-gray-900 dark:text-white mb-2 line-clamp-1">${item.title}</h3>
-                            <p class="text-gray-600 dark:text-gray-400 text-sm flex-grow line-clamp-3 leading-relaxed mb-4">${item.desc}</p>
-                            <a href="https://wa.me/212600000000?text=${whatsappMsg}" target="_blank" class="w-full py-2 bg-gray-100 dark:bg-gray-700 hover:bg-green-500 hover:text-white dark:hover:bg-green-600 text-gray-700 dark:text-gray-200 text-sm font-bold rounded-lg transition-colors flex justify-center items-center gap-2">
-                                <i class="fa-brands fa-whatsapp text-lg"></i> طلب تصميم مشابه
-                            </a>
-                        </div>
-                    `;
-                    grid.appendChild(card);
-                });
-            },
-
-            // عرض العناصر في لوحة التحكم (للمدير)
-            renderItems: function() {
-                const grid = document.getElementById('items-grid');
-                if(!grid) return;
-                grid.innerHTML = '';
-                
-                const query = document.getElementById('search-input').value.toLowerCase();
-                let filtered = this.items.filter(item => item.title.toLowerCase().includes(query) || item.desc.toLowerCase().includes(query));
-                filtered.sort((a, b) => b.createdAt - a.createdAt);
-
-                if (filtered.length === 0) {
-                    grid.innerHTML = `<div class="col-span-full text-center text-gray-500 py-10"><i class="fa-solid fa-folder-open text-4xl mb-3 opacity-50"></i><br>لا توجد بيانات متاحة.</div>`;
-                    return;
-                }
-
-                filtered.forEach(item => {
-                    const card = document.createElement('div');
-                    card.className = "bg-white dark:bg-gray-800 rounded-xl shadow-sm hover:shadow-md transition-shadow border border-gray-100 dark:border-gray-700 overflow-hidden flex flex-col fade-in";
-                    
-                    const imgHtml = item.image 
-                        ? `<img src="${item.image}" class="w-full h-40 object-cover border-b border-gray-100 dark:border-gray-700">` 
-                        : `<div class="w-full h-40 bg-gray-100 dark:bg-gray-700 flex items-center justify-center text-gray-400"><i class="fa-regular fa-image text-4xl"></i></div>`;
-
-                    card.innerHTML = `
-                        ${imgHtml}
-                        <div class="p-4 flex-grow flex flex-col">
-                            <h3 class="font-bold text-lg text-gray-900 dark:text-white mb-1 truncate">${item.title}</h3>
-                            <p class="text-gray-600 dark:text-gray-400 text-sm flex-grow line-clamp-3">${item.desc}</p>
-                            <div class="flex gap-2 mt-4 pt-3 border-t border-gray-100 dark:border-gray-700">
-                                <button onclick="app.openItemModal('${item.id}')" class="flex-1 py-1.5 text-sm bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 rounded transition text-gray-700 dark:text-gray-300"><i class="fa-solid fa-pen"></i> تعديل</button>
-                                <button onclick="app.deleteItem('${item.id}')" class="flex-1 py-1.5 text-sm bg-red-50 dark:bg-red-900/30 text-red-600 hover:bg-red-100 dark:hover:bg-red-900/50 rounded transition"><i class="fa-solid fa-trash"></i> حذف</button>
-                            </div>
-                        </div>
-                    `;
-                    grid.appendChild(card);
-                });
-            },
-
-            // حفظ عنصر في قاعدة البيانات
-            saveItem: async function(e) {
+            // معالجة نموذج تسجيل الدخول
+            const loginForm = document.getElementById('loginForm');
+            loginForm.addEventListener('submit', async (e) => {
                 e.preventDefault();
-                if (!app.currentUser || app.currentUser.isAnonymous) return; 
-
-                const btn = document.getElementById('btn-save-item');
-                btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> جاري الرفع...';
-                btn.disabled = true;
-
-                try {
-                    const id = document.getElementById('item-id').value;
-                    const title = document.getElementById('item-title').value;
-                    const desc = document.getElementById('item-desc').value;
-                    const fileInput = document.getElementById('item-image').files[0];
-                    let base64Image = document.getElementById('item-image-base64').value;
-
-                    if (fileInput) base64Image = await app.processImage(fileInput); 
-
-                    const data = {
-                        title, desc, image: base64Image,
-                        authorId: app.currentUser.uid,
-                    };
-
-                    const collRef = collection(db, 'artifacts', appId, 'public', 'data', 'items'); 
-
-                    if (id) {
-                        await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'items', id), data);
-                        app.showToast('تم تحديث المشروع!');
-                    } else {
-                        data.createdAt = Date.now();
-                        await addDoc(collRef, data);
-                        app.showToast('تم نشر المشروع بنجاح!');
-                    }
-                    app.closeItemModal();
-                } catch (error) {
-                    app.showToast('خطأ: ' + error.message, 'error');
-                } finally {
-                    btn.innerHTML = '<i class="fa-solid fa-cloud-arrow-up"></i> حفظ ونشر';
-                    btn.disabled = false;
-                }
-            },
-
-            // حذف عنصر
-            deleteItem: async function(id) {
-                if (!app.currentUser || app.currentUser.isAnonymous || !confirm('هل أنت متأكد من حذف هذا المشروع؟')) return;
-                try {
-                    await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'items', id));
-                    app.showToast('تم الحذف بنجاح!');
-                } catch (error) {
-                    app.showToast('خطأ أثناء الحذف.', 'error');
-                }
-            }
-        };
-
-        // معاينة الصورة عند رفعها
-        document.getElementById('item-image').addEventListener('change', async function(e) {
-            const file = e.target.files[0];
-            if (file) {
-                const preview = document.getElementById('image-preview');
-                const base64 = await app.processImage(file);
-                preview.src = base64;
-                preview.classList.remove('hidden');
-                document.getElementById('item-image-base64').value = base64;
-            }
-        });
-
-        // جلب البيانات اللحظي
-        async function setupRealtimeListeners() {
-            app.unsubs.forEach(unsub => unsub());
-            app.unsubs = [];
-
-            const itemsQuery = collection(db, 'artifacts', appId, 'public', 'data', 'items');
-            const unsubItems = onSnapshot(itemsQuery, (snapshot) => {
-                app.items = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
-                app.renderItems();
-                app.renderPublicPortfolio();
-            }, (error) => console.error("Items listener error:", error));
-            app.unsubs.push(unsubItems);
-        }
-
-        // إعداد البداية (الدخول كزائر مجهول لتصفح الموقع)
-        const initAuth = async () => {
-            try {
-                // محاولة الدخول كمجهول لرؤية البيانات العامة إن لم يكن مسجلا 
-                // onAuthStateChanged سيقوم بالتقاط الحالة
-                if(!auth.currentUser) await signInAnonymously(auth);
-            } catch (error) {
-                console.error("Auth init failed:", error);
-            }
-        };
-
-        // مراقبة حالة المصادقة
-        onAuthStateChanged(auth, async (user) => {
-            if (user) {
-                app.currentUser = user;
-                setupRealtimeListeners();
+                const email = document.getElementById('adminEmail').value;
+                const password = document.getElementById('adminPassword').value;
+                const errorDiv = document.getElementById('loginError');
+                const submitBtn = loginForm.querySelector('button[type="submit"]');
                 
-                // التحقق إذا كان المستخدم مسجل دخول كـ "أدمن" وليس كزائر (Anonymous)
-                if (!user.isAnonymous) {
-                    const userRef = doc(db, 'artifacts', appId, 'public', 'data', 'users', user.uid);
-                    const docSnap = await getDoc(userRef);
-                    
-                    if (docSnap.exists()) {
-                        app.userProfile = docSnap.data();
-                        document.getElementById('dash-name').textContent = app.userProfile.name;
-                        document.getElementById('dash-avatar').textContent = app.userProfile.name.charAt(0);
-                        
-                        document.getElementById('btn-dashboard').classList.remove('hidden');
-                        document.getElementById('btn-logout').classList.remove('hidden');
-                        
-                        app.navigate('dashboard');
-                    }
-                } else {
-                    // إذا كان زائراً (مجهولاً)
-                    app.userProfile = null;
-                    document.getElementById('btn-dashboard').classList.add('hidden');
-                    document.getElementById('btn-logout').classList.add('hidden');
-                    app.navigate('home');
+                errorDiv.style.display = 'none';
+                submitBtn.disabled = true;
+                submitBtn.innerText = 'جاري التحقق...';
+
+                try {
+                    await signInWithEmailAndPassword(auth, email, password);
+                    // إغلاق نافذة تسجيل الدخول وفتح نافذة الإضافة
+                    document.getElementById('loginModal').classList.remove('active');
+                    document.getElementById('addWorkModal').classList.add('active');
+                    loginForm.reset();
+                } catch (error) {
+                    console.error("خطأ في تسجيل الدخول:", error);
+                    errorDiv.style.display = 'block';
+                } finally {
+                    submitBtn.disabled = false;
+                    submitBtn.innerText = 'تسجيل الدخول';
                 }
+            });
+
+            // 3. جلب البيانات وعرضها بشكل حي (Real-time)
+            function loadPortfolioData() {
+                if (!currentUser) return;
+
+                const portfolioRef = collection(db, 'artifacts', appId, 'public', 'data', 'portfolio');
+                
+                onSnapshot(portfolioRef, (snapshot) => {
+                    const grid = document.getElementById('portfolioGrid');
+                    grid.innerHTML = ''; 
+                    
+                    if (snapshot.empty) {
+                        grid.innerHTML = '<p style="text-align: center; grid-column: 1/-1; color: var(--text-muted);">لا توجد أعمال مضافة بعد. ابدأ بنشر أعمالك الآن!</p>';
+                        return;
+                    }
+
+                    snapshot.forEach((doc) => {
+                        const data = doc.data();
+                        grid.innerHTML += `
+                            <div class="portfolio-item">
+                                <img src="${data.imageUrl}" alt="${data.title}" onerror="this.src='https://images.unsplash.com/photo-1611162617474-5b21e879e113?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80'">
+                                <div class="portfolio-overlay">
+                                    <h4>${data.title}</h4>
+                                    <p>${data.subtitle}</p>
+                                </div>
+                            </div>
+                        `;
+                    });
+                }, (error) => {
+                    console.error("خطأ أثناء جلب الأعمال:", error);
+                    document.getElementById('portfolioGrid').innerHTML = '<p style="text-align: center; grid-column: 1/-1; color: red;">حدث خطأ أثناء تحميل البيانات.</p>';
+                });
             }
-        });
 
-        initAuth();
+            // 4. حفظ العمل الجديد في قاعدة البيانات
+            const form = document.getElementById('addWorkForm');
+            form.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                if (!currentUser) return alert('خطأ: غير مصرح لك بالإضافة');
 
-        // الوضع الليلي
-        const themeToggleBtn = document.getElementById('theme-toggle');
-        const themeIcon = document.getElementById('theme-icon');
-        const htmlElement = document.documentElement;
+                const submitBtn = form.querySelector('button[type="submit"]');
+                const originalText = submitBtn.innerText;
+                submitBtn.innerText = 'جاري النشر...';
+                submitBtn.disabled = true;
 
-        function setTheme(isDark) {
-            if (isDark) {
-                htmlElement.classList.add('dark');
-                themeIcon.classList.replace('fa-moon', 'fa-sun');
-                localStorage.theme = 'dark';
-            } else {
-                htmlElement.classList.remove('dark');
-                themeIcon.classList.replace('fa-sun', 'fa-moon');
-                localStorage.theme = 'light';
-            }
+                try {
+                    const portfolioRef = collection(db, 'artifacts', appId, 'public', 'data', 'portfolio');
+                    await addDoc(portfolioRef, {
+                        imageUrl: document.getElementById('imgUrl').value,
+                        title: document.getElementById('workTitle').value,
+                        subtitle: document.getElementById('workSubtitle').value,
+                        createdAt: new Date().toISOString()
+                    });
+                    
+                    // تنظيف النموذج وإغلاق النافذة
+                    form.reset();
+                    document.getElementById('addWorkModal').classList.remove('active');
+                } catch (error) {
+                    console.error("Error:", error);
+                    alert("حدث خطأ أثناء النشر. يرجى المحاولة مرة أخرى.");
+                } finally {
+                    submitBtn.innerText = originalText;
+                    submitBtn.disabled = false;
+                }
+            });
+        } else {
+            // حالة عدم وجود إعدادات قاعدة بيانات
+            document.getElementById('portfolioGrid').innerHTML = '<p style="text-align: center; grid-column: 1/-1; color: var(--text-muted);">قاعدة البيانات غير متصلة.</p>';
         }
-
-        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-            setTheme(true);
-        }
-
-        themeToggleBtn.addEventListener('click', () => {
-            setTheme(!htmlElement.classList.contains('dark'));
-        });
-
     </script>
 </body>
 </html>
